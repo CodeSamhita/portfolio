@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "portfolio", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "8123"], "port": 8123 }
+    { "name": "portfolio", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "8123"], "port": 8123 },
+    { "name": "v8-dev", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "portfolio_v8_app", "run", "dev", "--", "--port", "5173", "--strictPort"], "port": 5173 }
   ]
 }

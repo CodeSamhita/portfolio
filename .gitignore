@@ -1,2 +1,7 @@
 as/lec1-combined.pdf
 portfolio v6.zip
+
+node_modules/
+portfolio_v8_app/node_modules/
+
+portfolio_v7_1/data/backups/

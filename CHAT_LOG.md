@@ -31,3 +31,59 @@ Fixed in `portfolio_v7_1/Aditya Sharma - Portfolio.dc.html`:
 
 Open: LinkedIn URL differs between splash and portfolio data (needs the owner's confirmation).
 Added `NOTES.md`, `CHAT_LOG.md`, `.claude/launch.json`. Nothing committed.
+
+**User:** use front end and design skill and upgrade the site to v8 with fresh fuild morden and and glass desgin. it should look good, have good functionality so that a user who is even non technical find it attarctive and uses it for connecting me. with easy navigation on both phone and pc.
+
+**Reply (summary):** Loaded the frontend-design skill. Plan: light frosted-glass design over a drifting colour field (iris violet, lagoon teal, peach, sky; navy ink), Unbounded + Instrument Sans, top glass bar on PC, bottom tab bar with a raised "Talk" button on phones, a "Connect" sheet (WhatsApp, email, call, LinkedIn…), project viewer with "Ask about this project", skill explainer in plain English, contact form that sends via WhatsApp or email. Started plain HTML/CSS in `portfolio_v8/` (index.html, styles.css) before the next message.
+
+**User:** make use of frameworks for working on this project every location need to have a good framework use.d
+
+**Reply (summary):** Switching v8 to Vite + React + Tailwind CSS + Motion (plus Radix dialogs, Embla carousel), still reading `portfolio_v7_1/data/portfolio.json` and photos, deployable on GitHub Pages. Found Node.js isn't installed; asked to install Node.js LTS via winget.
+
+**User (answer to the install question):** my question is will those services work on github?
+
+**Reply (summary):** Yes. The frameworks are only used at build time; the output is plain HTML/CSS/JS that GitHub Pages serves like the current site. Option A: build locally and commit `portfolio_v8/` (no Pages settings change). Option B: a GitHub Actions build (needs the Pages source switched to "GitHub Actions"). Either way Node.js is needed on the PC to build. Waiting on the go-ahead to install Node.js.
+
+**User:** so if i install those services what they will be used for? only for making page then we can launch on git?
+
+**Reply (summary):** Yes. Node.js is used only on the PC: to download the libraries, run a live local preview while building, and produce the final plain HTML/CSS/JS in `portfolio_v8/`. Then push to GitHub; Pages serves the files, Node never runs there and visitors need nothing. Node is needed again only for design changes; `portfolio.json` edits don't need a rebuild. Asked again for the go-ahead to install Node.js LTS.
+
+**User:** Yes, install it
+
+**Reply (summary):** Installed Node.js LTS v26.15.1 via winget. Built v8 in `portfolio_v8_app/` (Vite + React 19, Tailwind CSS v4, Motion, Radix UI Dialog, Embla Carousel, Lucide icons, Fontsource fonts); `npm run build` writes the site to `portfolio_v8/`. Splash `index.html` now hands off to `portfolio_v8/index.html`. Added `node_modules/` to `.gitignore`, `portfolio_v8_app/README.md`. Tested at PC and phone widths: fixed the phone top bar (Resume button showing, "Let's talk" wrapping), skill explainer scrolling under the tab bar, and Moments mosaic gaps. No console errors.
+
+**User (mid-turn):** and currently im percuing M.Tech in DataScience in presidency unversity.
+
+**Reply (summary):** Hero and About now say M.Tech in Data Science at Presidency University; added an "M.Tech in Data Science — Ongoing" education entry to `portfolio_v7_1/data/portfolio.json` (also shows on v7.1). Asked for the start year and expected finish.
+
+**User (mid-turn):** [sent a photo of the B.Tech degree certificate — Presidency University, Bachelor of Technology in Computer Science and Engineering, First Class, conferred 28 November 2026]
+
+**Reply (summary):** Added "First Class" and "Degree awarded 28 Nov 2026" to the B.Tech entry in portfolio.json. Did not put the certificate photo on the site because it shows parents' names, UID and the certificate number; asked whether to add it (blurred) or leave it off.
+
+**User (mid-turn):** which elements can be converted into 3d convert them.
+
+**Reply (summary):** Added React Three Fiber + drei + three. Hero: a glass gem in a wireframe shell with orbiting parts beside the portrait (drag to spin on PC, lighter on phones). PC background: a live 3D colour field. Project cards tilt with a glare under the mouse; certificates became a 3D coverflow; Moments cards flip over to show the story. Off for reduced-motion users. Files: `src/three/*`, `src/components/Tilt.jsx`, `sections/Journey.jsx`, `sections/Moments.jsx`.
+
+**User (mid-turn):** can you add live activity like auto scroll. bringing the ui to life.
+
+**Reply (summary):** Certificates autoplay, Moments cards cycle their photos, a drifting ribbon shows tools and skills, sections rise in as you scroll (`src/components/Live.jsx`). Everything pauses on hover/touch; the page itself never auto-scrolls.
+
+**User (mid-turn):** from starting to ending the every elements should look same. the landing page and resumen are still diffrent.
+
+**Reply (summary):** Rebuilt the landing page (`src/Splash.jsx`, built into the root `index.html`; old one saved as `index-v7-splash.html`) and the resume (`src/Resume.jsx` → `portfolio_v8/resume.html`, Save as PDF prints cleanly) with the same components, glass, fonts and background. Landing preloads the portfolio with real progress and opens it unless the visitor interacts (`?stay` keeps it open).
+
+**User (mid-turn):** can you update the information as well where ever needed.
+
+**Reply (summary):** Replaced old titles everywhere: roles now Robotics Developer / IoT Builder / Data Science Student / Problem Solver; v7.1 hero line now says M.Tech Data Science (B.Tech CSE, First Class, 2026); resume headline and objective mention the M.Tech; hero/about text moved into `portfolio.json` → `profile`. Still need from Aditya: M.Tech years, which LinkedIn link is current.
+
+**User (mid-turn):** or can you create a form for me to fill so you can get information and use proper framework to write and desgin the informaation.
+
+**Reply (summary):** Built a "Your details" editor with React Hook Form (`portfolio_v8_app/details.html`, `src/Details.jsx`): about text, contact links, education, experience, numbers, projects, awards, certificates; add/remove/reorder; Save writes `portfolio_v7_1/data/portfolio.json` with a backup, or Download file. Dev-only (`npm run dev` → http://localhost:5173/details.html), never published. Verified a save round-trip leaves the file identical.
+
+**User (mid-turn):** can you make certificate never ending.
+
+**Reply (summary):** Certificate carousel now loops endlessly (Embla `loop`), 3D coverflow and autoplay kept; verified it wraps from the last certificate to the first.
+
+**User:** is it ready. i'll comit.
+
+**Reply (summary):** Checked git status: ready. 64 files to commit (built `portfolio_v8/`, root `index.html`, `portfolio_v8_app/` source, data/notes changes, `index-v7-splash.html`); `node_modules/` and data backups are ignored. Gave the commit/push commands and the rebuild-before-commit reminder.

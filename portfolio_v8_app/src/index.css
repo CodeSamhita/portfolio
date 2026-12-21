@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/* ---------- design tokens (Tailwind v4 theme) ---------- */
+@theme {
+  --color-mist: #eef3fc;
+  --color-ink: #15203f;
+  --color-ink-2: #44517a;
+  --color-ink-3: #66729b;
+  --color-iris: #5b4cff;
+  --color-iris-deep: #4436e6;
+  --color-lagoon: #1fb5a5;
+  --color-lagoon-deep: #138a7e;
+  --color-peach: #ffb39c;
+  --color-sky: #8cc8ff;
+  --color-wa: #1faa59;
+
+  --font-display: "Unbounded Variable", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", "Segoe UI", system-ui, sans-serif;
+
+  --radius-panel: 30px;
+  --radius-card: 22px;
+  --radius-img: 16px;
+  --radius-ctl: 14px;
+
+  --ease-fluid: cubic-bezier(.2, .8, .2, 1);
+
+  --animate-drift-1: drift1 26s ease-in-out infinite alternate;
+  --animate-drift-2: drift2 31s ease-in-out infinite alternate;
+  --animate-drift-3: drift3 35s ease-in-out infinite alternate;
+  --animate-morph: morph 14s ease-in-out infinite alternate;
+  --animate-ping-soft: ping-soft 2s infinite;
+  --animate-pop: pop .35s cubic-bezier(.2, .8, .2, 1);
+  --animate-rise: rise .38s cubic-bezier(.2, .8, .2, 1);
+  --animate-fade: fade .25s ease;
+  --animate-marquee: marquee 48s linear infinite;
+
+  @keyframes drift1 { to { transform: translate(12vw, 16vh) scale(1.15); } }
+  @keyframes drift2 { to { transform: translate(-14vw, 10vh) scale(.9); } }
+  @keyframes drift3 { to { transform: translate(-10vw, -18vh) scale(1.1); } }
+  @keyframes morph {
+    0% { border-radius: 58% 42% 46% 54% / 50% 56% 44% 50%; }
+    33% { border-radius: 42% 58% 60% 40% / 46% 40% 60% 54%; }
+    66% { border-radius: 52% 48% 38% 62% / 60% 52% 48% 40%; }
+    100% { border-radius: 46% 54% 52% 48% / 42% 58% 42% 58%; }
+  }
+  @keyframes ping-soft {
+    0% { box-shadow: 0 0 0 0 rgba(31, 181, 165, .6); }
+    70%, 100% { box-shadow: 0 0 0 10px rgba(31, 181, 165, 0); }
+  }
+  @keyframes pop { from { transform: translateY(16px) scale(.98); opacity: 0; } }
+  @keyframes rise { from { transform: translateY(100%); } }
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(16deg); } 20%, 40% { transform: rotate(-8deg); } }
+}
+
+/* ---------- glass surfaces ---------- */
+@utility glass {
+  background: rgba(255, 255, 255, .56);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, .85);
+  box-shadow: 0 18px 50px -22px rgba(36, 44, 110, .35), 0 2px 6px -2px rgba(36, 44, 110, .08), inset 0 1px 0 rgba(255, 255, 255, .9);
+}
+@utility glass-strong {
+  background: rgba(255, 255, 255, .84);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  backdrop-filter: blur(26px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, .9);
+  box-shadow: 0 30px 70px -26px rgba(36, 44, 110, .45), inset 0 1px 0 #fff;
+}
+@utility glass-soft {
+  background: rgba(255, 255, 255, .6);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, .85);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .glass-soft { background: rgba(255, 255, 255, .92); }
+  .glass-strong { background: #fff; }
+}
+
+@utility text-gradient {
+  background: linear-gradient(120deg, var(--color-iris), var(--color-lagoon));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- base ---------- */
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-mist text-ink font-sans antialiased;
+    font-size: clamp(16px, .25vw + 15px, 18px);
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 { @apply font-display; font-weight: 600; letter-spacing: -0.02em; line-height: 1.12; }
+  :focus-visible { outline: 3px solid var(--color-iris); outline-offset: 3px; border-radius: 10px; }
+  button { cursor: pointer; }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
