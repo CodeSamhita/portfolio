@@ -12,6 +12,8 @@ export const projectItem = (p, start = 0) => ({
   desc: p.desc,
   highlight: p.highlight,
   tech: p.tech,
+  links: p.links,
+  status: p.status,
   images: (p.images?.length ? p.images : p.image ? [p.image] : []).map(asset),
   start,
 });

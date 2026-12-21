@@ -52,7 +52,7 @@ export default function Journey({ data, onOpen }) {
     <section id="journey" className="pt-[clamp(56px,8vw,110px)]">
       <SectionHead title="My journey so far">Where I've studied, worked and been recognised.</SectionHead>
 
-      <div className="grid items-start gap-5 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <ol aria-label="Education and experience" className="glass m-0 flex list-none flex-col rounded-panel p-[clamp(22px,3.4vw,44px)]">
           {items.map((it, i) => (
             <li key={it.title + it.when} className="relative pb-7 pl-8 last:pb-0">

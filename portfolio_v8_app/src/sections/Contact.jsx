@@ -38,7 +38,7 @@ export default function Contact({ contact }) {
 
   return (
     <section id="contact" className="pt-[clamp(56px,8vw,110px)]">
-      <div className="glass grid gap-[clamp(24px,4vw,56px)] rounded-panel p-[clamp(22px,3.4vw,44px)] md:grid-cols-2">
+      <div className="glass grid grid-cols-1 gap-[clamp(24px,4vw,56px)] rounded-panel p-[clamp(18px,3.4vw,44px)] md:grid-cols-2">
         <div>
           <h2 className="text-[clamp(28px,3.4vw,44px)]">Let's talk</h2>
           <p className="mb-6 mt-3 max-w-[46ch] text-ink-2">Hiring, building something, or just curious about a project? Pick whatever's easiest for you. I usually reply within a day.</p>

@@ -6,7 +6,15 @@
       "I like making computers move, see and listen. Most of my projects mix electronics (small boards like Raspberry Pi, ESP32 and Arduino) with code and a bit of AI, so a machine can react to the real world on its own.",
       "After a B.Tech in Computer Science (First Class), I'm now doing an M.Tech in Data Science. I also mentor 50+ students at my university's MakerSpace, and co-authored an IEEE research paper on my RoboDog project."
     ],
-    "quote": "I don't just build things to work — I build them to matter."
+    "quote": "I don't just build things to work — I build them to matter.",
+    "city": "Bengaluru, India",
+    "openTo": [
+      "jobs",
+      "internships",
+      "collab"
+    ],
+    "status": "Open to opportunities",
+    "studyChip": "M.Tech, Data Science"
   },
   "roles": [
     "A Robotics Developer.",
@@ -36,8 +44,12 @@
     "githubUrl": "https://github.com/CodeSamhita",
     "linkedinUrl": "https://www.linkedin.com/in/aditya-sharma-8679802b3",
     "instagramUrl": "https://www.instagram.com/adityasharma.ds/",
-    "whatsappUrl": "https://wa.me/916363350665?text=Hello%20Aditya,%20I'm%20reaching%20out%20from%20your%20portfolio.",
-    "xUrl": "https://x.com/Aditya85946983"
+    "whatsappUrl": "https://wa.me/916363350665?text=Hello%20Aditya%2C%20I'm%20reaching%20out%20from%20your%20portfolio.",
+    "xUrl": "https://x.com/Aditya85946983",
+    "email": "adisharma102000@gmail.com",
+    "phone": "+91 63633 50665",
+    "hidePhone": false,
+    "whatsappNumber": ""
   },
   "skills": [
     {
@@ -164,6 +176,9 @@
       ],
       "desc": "A security quadruped that detects and follows a recognised face in real time using on-board computer vision.",
       "highlight": "Basis of the IEEE NQComp-2026 research paper (MIT Bengaluru).",
+      "status": "Completed",
+      "myRole": "",
+      "team": "",
       "tech": [
         "Python",
         "OpenCV",
@@ -185,6 +200,9 @@
       ],
       "desc": "An interactive humanoid that listens, understands and replies with real-time, lip-synced speech.",
       "highlight": "Real-time speech recognition with lip-synced response.",
+      "status": "Completed",
+      "myRole": "",
+      "team": "",
       "tech": [
         "Raspberry Pi",
         "Whisper",
@@ -202,6 +220,9 @@
       ],
       "desc": "A local-first smart-home switch and hub with its own MQTT broker, web dashboard and a companion Android app. Runs entirely on your network — no cloud.",
       "highlight": "Fully offline — its own broker, mDNS clustering and a glassmorphic app.",
+      "status": "Completed",
+      "myRole": "",
+      "team": "",
       "tech": [
         "ESP32-S3",
         "FreeRTOS",
@@ -222,6 +243,9 @@
       ],
       "desc": "A Wi-Fi water-tank monitor — ultrasonic level sensing, a live dashboard, colour LED status and push alerts, with on-device logging.",
       "highlight": "Live dashboard updated in real time over Server-Sent Events.",
+      "status": "Completed",
+      "myRole": "",
+      "team": "",
       "tech": [
         "ESP32-C3",
         "Ultrasonic",
@@ -242,6 +266,9 @@
       ],
       "desc": "A computer-vision system that detects traffic flow and optimises signal timing to ease congestion.",
       "highlight": "",
+      "status": "Completed",
+      "myRole": "",
+      "team": "",
       "tech": [
         "Python",
         "OpenCV",
@@ -262,6 +289,9 @@
       ],
       "desc": "A WALL-E–inspired animatronic build with motion and personality, presented at the Innovative Project Expo.",
       "highlight": "",
+      "status": "Completed",
+      "myRole": "",
+      "team": "",
       "tech": [
         "Arduino",
         "Servos",
@@ -279,6 +309,9 @@
       ],
       "desc": "An obstacle-avoiding robot that works out a route around barriers in real time.",
       "highlight": "",
+      "status": "Completed",
+      "myRole": "",
+      "team": "",
       "tech": [
         "Arduino",
         "Ultrasonic",
@@ -292,6 +325,9 @@
       "shot": "track follower",
       "desc": "An autonomous robot that follows a marked track using IR sensors and a tuned control loop.",
       "highlight": "",
+      "status": "Completed",
+      "myRole": "",
+      "team": "",
       "tech": [
         "Arduino",
         "IR Sensors",
@@ -311,6 +347,9 @@
       ],
       "desc": "A model traffic-control system that adapts signal timing to live road conditions using sensors.",
       "highlight": "",
+      "status": "Completed",
+      "myRole": "",
+      "team": "",
       "tech": [
         "Arduino",
         "Sensors",
@@ -329,6 +368,9 @@
       ],
       "desc": "A programmable LED sign board built for the campus Maker Space, with addressable lighting effects.",
       "highlight": "",
+      "status": "Completed",
+      "myRole": "",
+      "team": "",
       "tech": [
         "ESP32",
         "WLED",
@@ -347,6 +389,9 @@
       ],
       "desc": "An educational demonstration of common attack techniques and their defences, built to teach safe security practices.",
       "highlight": "",
+      "status": "Completed",
+      "myRole": "",
+      "team": "",
       "tech": [
         "Security",
         "Networking",
@@ -555,5 +600,506 @@
         "assets/gallery/Moments/AWS/IMG_20220727_164420.jpg"
       ]
     }
-  ]
+  ],
+  "answers": {
+    "basics": {
+      "headline": "I build robots, smart devices and the software that runs them.",
+      "intro": "I'm studying for an M.Tech in Data Science at Presidency University, Bengaluru, and I love taking ideas from a sketch to a working machine. Open to jobs, internships and collaborations.",
+      "about": "I like making computers move, see and listen. Most of my projects mix electronics (small boards like Raspberry Pi, ESP32 and Arduino) with code and a bit of AI, so a machine can react to the real world on its own.\n\nAfter a B.Tech in Computer Science (First Class), I'm now doing an M.Tech in Data Science. I also mentor 50+ students at my university's MakerSpace, and co-authored an IEEE research paper on my RoboDog project.",
+      "quote": "I don't just build things to work — I build them to matter.",
+      "city": "Bengaluru",
+      "country": "India",
+      "openTo": [
+        "jobs",
+        "internships",
+        "collab"
+      ],
+      "showStudy": true
+    },
+    "contact": {
+      "email": "adisharma102000@gmail.com",
+      "phone": "+91 63633 50665",
+      "phoneOther": "",
+      "whatsappSame": "yes",
+      "whatsappOther": "",
+      "showPhone": "yes",
+      "linkedin": "https://www.linkedin.com/in/aditya-sharma-8679802b3",
+      "linkedinOther": "",
+      "instagram": "https://www.instagram.com/adityasharma.ds/",
+      "instagramOther": "",
+      "github": "https://github.com/CodeSamhita",
+      "x": "https://x.com/Aditya85946983"
+    },
+    "education": [
+      {
+        "level": "M.Tech",
+        "levelOther": "",
+        "field": "Data Science",
+        "institute": "Presidency University",
+        "city": "Bengaluru",
+        "startYear": "",
+        "endYear": "",
+        "status": "studying",
+        "lateral": false,
+        "resultClass": "",
+        "resultType": "none",
+        "result": "",
+        "awardedOn": ""
+      },
+      {
+        "level": "B.Tech",
+        "levelOther": "",
+        "field": "Computer Science & Engineering",
+        "institute": "Presidency University",
+        "city": "Bengaluru",
+        "startYear": "2023",
+        "endYear": "2026",
+        "status": "completed",
+        "lateral": true,
+        "resultClass": "First Class",
+        "resultType": "cgpa",
+        "result": "7.70",
+        "awardedOn": "28 Nov 2026"
+      },
+      {
+        "level": "Diploma",
+        "levelOther": "",
+        "field": "Computer Science & Engineering",
+        "institute": "RR Polytechnic",
+        "city": "Bengaluru",
+        "startYear": "2018",
+        "endYear": "2022",
+        "status": "completed",
+        "lateral": false,
+        "resultClass": "Second Class",
+        "resultType": "none",
+        "result": "",
+        "awardedOn": ""
+      }
+    ],
+    "experience": [
+      {
+        "type": "Club / volunteer",
+        "role": "Robotics Developer & Mentor",
+        "org": "Build Club MakerSpace, Presidency University",
+        "startMonth": "Jul",
+        "startYear": "2024",
+        "current": "true",
+        "endMonth": "",
+        "endYear": "",
+        "summary": "Lead robotics builds and mentor 50+ members on programming, debugging and ROS 2 control frameworks; co-organised InnovateX 3.0, a 24-hour hardware hackathon."
+      },
+      {
+        "type": "Academic project",
+        "role": "Capstone Project (7th Semester)",
+        "org": "B.Tech Major Project, Presidency University",
+        "startMonth": "",
+        "startYear": "2025",
+        "current": "false",
+        "endMonth": "",
+        "endYear": "",
+        "summary": "Eight-credit final-year project (Grade O), applying full-stack and embedded skills on a real-world build."
+      },
+      {
+        "type": "Internship",
+        "role": "Machine Learning Intern",
+        "org": "KnowX Innovations, Bengaluru",
+        "startMonth": "Sep",
+        "startYear": "2022",
+        "current": "false",
+        "endMonth": "",
+        "endYear": "",
+        "summary": "Built and tested a Sign-Language Detection System using custom ML pipelines and computer-vision datasets."
+      },
+      {
+        "type": "Training",
+        "role": "In-Plant Training — Python",
+        "org": "KnowX Innovations, Bengaluru",
+        "startMonth": "May",
+        "startYear": "2022",
+        "current": "false",
+        "endMonth": "",
+        "endYear": "",
+        "summary": "Completed hands-on Python training and applied it across small embedded-software exercises."
+      }
+    ],
+    "projects": [
+      {
+        "title": "Autonomous RoboDog",
+        "cat": "Robotics",
+        "date": "2025-09",
+        "shot": "security quadruped",
+        "images": [
+          "assets/projects/robodog/1.jpg",
+          "assets/projects/robodog/2.jpg",
+          "assets/projects/robodog/3.png"
+        ],
+        "desc": "A security quadruped that detects and follows a recognised face in real time using on-board computer vision.",
+        "highlight": "Basis of the IEEE NQComp-2026 research paper (MIT Bengaluru).",
+        "tech": "Python, OpenCV, Face Recognition, Embedded",
+        "status": "Completed",
+        "myRole": "",
+        "team": "",
+        "repo": "",
+        "demo": ""
+      },
+      {
+        "title": "Interactive Humanoid",
+        "cat": "Robotics",
+        "date": "2025-12",
+        "shot": "humanoid bust",
+        "images": [
+          "assets/projects/humanoid/1.jpg",
+          "assets/projects/humanoid/2.jpg",
+          "assets/projects/humanoid/3.jpg",
+          "assets/projects/humanoid/4.jpg",
+          "assets/projects/humanoid/5.jpg"
+        ],
+        "desc": "An interactive humanoid that listens, understands and replies with real-time, lip-synced speech.",
+        "highlight": "Real-time speech recognition with lip-synced response.",
+        "tech": "Raspberry Pi, Whisper, OpenCV, TTS",
+        "status": "Completed",
+        "myRole": "",
+        "team": "",
+        "repo": "",
+        "demo": ""
+      },
+      {
+        "title": "Smart Switch — LEO",
+        "cat": "IoT",
+        "date": "2026-06",
+        "shot": "local-first hub",
+        "images": [
+          "assets/projects/smart-switch/1.jpg"
+        ],
+        "desc": "A local-first smart-home switch and hub with its own MQTT broker, web dashboard and a companion Android app. Runs entirely on your network — no cloud.",
+        "highlight": "Fully offline — its own broker, mDNS clustering and a glassmorphic app.",
+        "tech": "ESP32-S3, FreeRTOS, MQTT, Kotlin",
+        "status": "Completed",
+        "myRole": "",
+        "team": "",
+        "repo": "",
+        "demo": ""
+      },
+      {
+        "title": "Smart Tank Monitor — AquaNode",
+        "cat": "IoT",
+        "date": "2026-05",
+        "shot": "water-level sensor",
+        "images": [
+          "assets/projects/smart-tank/1.jpg",
+          "assets/projects/smart-tank/2.jpg",
+          "assets/projects/smart-tank/3.jpg",
+          "assets/projects/smart-tank/4.jpg"
+        ],
+        "desc": "A Wi-Fi water-tank monitor — ultrasonic level sensing, a live dashboard, colour LED status and push alerts, with on-device logging.",
+        "highlight": "Live dashboard updated in real time over Server-Sent Events.",
+        "tech": "ESP32-C3, Ultrasonic, SSE, React",
+        "status": "Completed",
+        "myRole": "",
+        "team": "",
+        "repo": "",
+        "demo": ""
+      },
+      {
+        "title": "AI-Driven Smart Traffic Management",
+        "cat": "AI",
+        "date": "2026-04",
+        "shot": "traffic vision feed",
+        "images": [
+          "assets/projects/ai-traffic/1.png",
+          "assets/projects/ai-traffic/2.jpg",
+          "assets/projects/ai-traffic/3.png",
+          "assets/projects/ai-traffic/4.png"
+        ],
+        "desc": "A computer-vision system that detects traffic flow and optimises signal timing to ease congestion.",
+        "highlight": "",
+        "tech": "Python, OpenCV, Computer Vision",
+        "status": "Completed",
+        "myRole": "",
+        "team": "",
+        "repo": "",
+        "demo": ""
+      },
+      {
+        "title": "WALL-E Build",
+        "cat": "Robotics",
+        "date": "2024-12",
+        "shot": "animatronic build",
+        "images": [
+          "assets/projects/walle/1.jpg",
+          "assets/projects/walle/2.jpg",
+          "assets/projects/walle/3.jpg",
+          "assets/projects/walle/4.jpg",
+          "assets/projects/walle/5.jpg"
+        ],
+        "desc": "A WALL-E–inspired animatronic build with motion and personality, presented at the Innovative Project Expo.",
+        "highlight": "",
+        "tech": "Arduino, Servos, 3D Printing",
+        "status": "Completed",
+        "myRole": "",
+        "team": "",
+        "repo": "",
+        "demo": ""
+      },
+      {
+        "title": "Path Finder Bot",
+        "cat": "Robotics",
+        "date": "2025-07",
+        "shot": "obstacle avoider",
+        "images": [
+          "assets/projects/pathfinder/1.jpg",
+          "assets/projects/pathfinder/2.jpg"
+        ],
+        "desc": "An obstacle-avoiding robot that works out a route around barriers in real time.",
+        "highlight": "",
+        "tech": "Arduino, Ultrasonic, Robotics",
+        "status": "Completed",
+        "myRole": "",
+        "team": "",
+        "repo": "",
+        "demo": ""
+      },
+      {
+        "title": "Line Follower Bot",
+        "cat": "Robotics",
+        "date": "2025-03",
+        "shot": "track follower",
+        "desc": "An autonomous robot that follows a marked track using IR sensors and a tuned control loop.",
+        "highlight": "",
+        "tech": "Arduino, IR Sensors, Control Loop",
+        "status": "Completed",
+        "myRole": "",
+        "team": "",
+        "repo": "",
+        "demo": ""
+      },
+      {
+        "title": "Smart Traffic System",
+        "cat": "Automation",
+        "date": "2022-08",
+        "shot": "adaptive signals",
+        "images": [
+          "assets/projects/smart-traffic/1.jpg",
+          "assets/projects/smart-traffic/2.jpg",
+          "assets/projects/smart-traffic/3.jpg",
+          "assets/projects/smart-traffic/4.jpg"
+        ],
+        "desc": "A model traffic-control system that adapts signal timing to live road conditions using sensors.",
+        "highlight": "",
+        "tech": "Arduino, Sensors, Embedded C",
+        "status": "Completed",
+        "myRole": "",
+        "team": "",
+        "repo": "",
+        "demo": ""
+      },
+      {
+        "title": "WLED Sign Board",
+        "cat": "IoT",
+        "date": "2024-10",
+        "shot": "addressable LEDs",
+        "images": [
+          "assets/projects/wled/1.jpg",
+          "assets/projects/wled/2.jpg",
+          "assets/projects/wled/3.jpg"
+        ],
+        "desc": "A programmable LED sign board built for the campus Maker Space, with addressable lighting effects.",
+        "highlight": "",
+        "tech": "ESP32, WLED, NeoPixel",
+        "status": "Completed",
+        "myRole": "",
+        "team": "",
+        "repo": "",
+        "demo": ""
+      },
+      {
+        "title": "Cyber Attack Demonstration",
+        "cat": "Security",
+        "date": "2022-01",
+        "shot": "attack & defence",
+        "images": [
+          "assets/projects/cyber/1.jpg",
+          "assets/projects/cyber/2.jpg",
+          "assets/projects/cyber/3.jpg"
+        ],
+        "desc": "An educational demonstration of common attack techniques and their defences, built to teach safe security practices.",
+        "highlight": "",
+        "tech": "Security, Networking, Linux, Python",
+        "status": "Completed",
+        "myRole": "",
+        "team": "",
+        "repo": "",
+        "demo": ""
+      }
+    ],
+    "awards": [
+      {
+        "title": "Best Mentor",
+        "organiser": "",
+        "month": "",
+        "year": "",
+        "result": "",
+        "note": "Presidency University, for the WALL-E project at the 5th Innovative Project Expo 2024"
+      },
+      {
+        "title": "Student Project Expo 2024",
+        "organiser": "",
+        "month": "",
+        "year": "",
+        "result": "",
+        "note": "WALL-E selected in the Top 25 of 450 projects"
+      },
+      {
+        "title": "IEEE NQComp-2026",
+        "organiser": "",
+        "month": "",
+        "year": "",
+        "result": "",
+        "note": "co-authored & presented a research paper at MIT Bengaluru (MAHE), March 2026"
+      },
+      {
+        "title": "Anveshan 2024 (South Zone)",
+        "organiser": "",
+        "month": "",
+        "year": "",
+        "result": "",
+        "note": "robotics research, Presidency University"
+      },
+      {
+        "title": "Inventra'25",
+        "organiser": "",
+        "month": "",
+        "year": "",
+        "result": "",
+        "note": "Capstone Project Expo, Presidency School of CSE"
+      },
+      {
+        "title": "TekBiz@SJP 2022",
+        "organiser": "",
+        "month": "",
+        "year": "",
+        "result": "",
+        "note": "1st Prize, Treasure Hunt (state-level college fest)"
+      }
+    ],
+    "certificates": [
+      {
+        "name": "Complete Front-End Web Development",
+        "issuer": "Udemy",
+        "month": "",
+        "year": "2025",
+        "kind": "Online course",
+        "onResume": true
+      },
+      {
+        "name": "Data Visualization Techniques",
+        "issuer": "Infosys Springboard",
+        "month": "",
+        "year": "2025",
+        "kind": "Online course",
+        "onResume": true
+      },
+      {
+        "name": "30 Days of Python",
+        "issuer": "Udemy",
+        "month": "",
+        "year": "2024",
+        "kind": "Online course",
+        "onResume": true
+      },
+      {
+        "name": "Machine Learning with Python",
+        "issuer": "SimpliLearn SkillUP",
+        "month": "",
+        "year": "",
+        "kind": "Online course",
+        "onResume": true
+      },
+      {
+        "name": "Problem Solving & DSA using Java",
+        "issuer": "CodeChef",
+        "month": "",
+        "year": "",
+        "kind": "Online course",
+        "onResume": true
+      },
+      {
+        "name": "Introduction to ROS 2 & Robotic Simulation",
+        "issuer": "",
+        "month": "",
+        "year": "",
+        "kind": "Online course",
+        "onResume": true
+      },
+      {
+        "name": "AWS Workshop",
+        "issuer": "Brainovision & RR Polytechnic",
+        "month": "",
+        "year": "2022",
+        "kind": "Online course",
+        "onResume": true
+      },
+      {
+        "name": "Cyber Security, Hands-On",
+        "issuer": "RRIMS",
+        "month": "",
+        "year": "2021",
+        "kind": "Online course",
+        "onResume": true
+      },
+      {
+        "name": "Footprints & Counter-Measures in Ethical Hacking",
+        "issuer": "Sri Ramakrishna Engineering College",
+        "month": "",
+        "year": "2021",
+        "kind": "Online course",
+        "onResume": true
+      }
+    ],
+    "skills": [
+      {
+        "title": "PROGRAMMING LANGUAGES",
+        "items": "Python, C, C++, Java, Kotlin, JavaScript, C#"
+      },
+      {
+        "title": "WEB & FRAMEWORKS",
+        "items": "React.js, Node.js, Flask, Bootstrap, REST APIs, HTML/CSS"
+      },
+      {
+        "title": "EMBEDDED & IoT",
+        "items": "ROS 2, Arduino, ESP32 (C3/S3), Raspberry Pi, Jetson Nano, FreeRTOS, PlatformIO, MQTT, Ubuntu"
+      },
+      {
+        "title": "AI · ML · VISION",
+        "items": "TensorFlow, PyTorch, OpenCV, Scikit-learn, NumPy, Pandas, LangChain, Whisper AI"
+      },
+      {
+        "title": "METHODOLOGIES",
+        "items": "Leadership, Agile, Mentorship, Problem-Solving, Team Collaboration"
+      },
+      {
+        "title": "SPOKEN LANGUAGES",
+        "items": "English (India), Hindi, Himachali (Native)"
+      }
+    ],
+    "stats": [
+      {
+        "num": "25+",
+        "label": "Projects"
+      },
+      {
+        "num": "50+",
+        "label": "Students mentored"
+      },
+      {
+        "num": "1",
+        "label": "IEEE paper"
+      },
+      {
+        "num": "4+",
+        "label": "Years building"
+      }
+    ]
+  }
 }

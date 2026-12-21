@@ -52,7 +52,7 @@ export default function Resume() {
 
         <p className={`${panel} mt-4 text-[clamp(15.5px,1.3vw,17px)] text-ink-2 print:mt-5`}>{OBJECTIVE}</p>
 
-        <div className="mt-4 grid gap-4 md:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] print:mt-6 print:grid-cols-[1.55fr_1fr] print:gap-8">
+        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] print:mt-6 print:grid-cols-[1.55fr_1fr] print:gap-8">
           <div className="flex flex-col gap-4 print:gap-6">
             <section className={panel}>
               <h2 className={h2}>Experience</h2>

@@ -9,7 +9,7 @@ export default function About({ data, onOpen }) {
 
   return (
     <section id="about" className="pt-[clamp(56px,8vw,110px)]">
-      <div className="glass grid items-center gap-[clamp(24px,4vw,56px)] rounded-panel p-[clamp(22px,3.4vw,44px)] md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+      <div className="glass grid grid-cols-1 items-center gap-[clamp(24px,4vw,56px)] rounded-panel p-[clamp(22px,3.4vw,44px)] md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <div className="flex max-w-[60ch] flex-col gap-4">
           <h2 className="text-[clamp(28px,3.4vw,44px)]">A little about me</h2>
           {(data.profile?.about || []).map((para) => <p key={para} className="text-ink-2">{para}</p>)}
@@ -29,7 +29,7 @@ export default function About({ data, onOpen }) {
         </ul>
       </div>
 
-      <div className="glass mt-5 grid gap-x-10 gap-y-5 rounded-panel p-[clamp(22px,3.4vw,44px)] md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+      <div className="glass mt-5 grid grid-cols-1 gap-x-10 gap-y-5 rounded-panel p-[clamp(22px,3.4vw,44px)] md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div className="md:col-span-2">
           <h3 className="text-[clamp(19px,1.6vw,23px)] font-medium">What I work with</h3>
           <p className="mt-2 text-ink-2">Not sure what something means? Tap it for a plain-English explanation.</p>

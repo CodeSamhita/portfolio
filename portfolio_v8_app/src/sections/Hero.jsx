@@ -18,29 +18,29 @@ export default function Hero({ onConnect, profile = {} }) {
   });
 
   return (
-    <section id="home" className="grid items-center gap-7 pt-[100px] md:min-h-[min(100svh,920px)] md:grid-cols-[minmax(0,1.25fr)_minmax(0,.9fr)] md:gap-[clamp(32px,5vw,72px)] md:pt-[calc(64px+clamp(40px,7vw,90px))]">
+    <section id="home" className="grid grid-cols-1 items-center gap-6 pt-[88px] md:min-h-[min(100svh,920px)] md:grid-cols-[minmax(0,1.25fr)_minmax(0,.9fr)] md:gap-[clamp(32px,5vw,72px)] md:pt-[calc(64px+clamp(40px,7vw,90px))]">
       <div>
         <motion.p {...rise(0)} className="mb-4 flex items-center gap-2 text-lg font-semibold text-iris">
           <span aria-hidden="true" className="inline-block origin-[70%_70%] motion-safe:animate-[wave_2.4s_ease-in-out_1.2s_2]">👋</span> Hi, I'm Aditya
         </motion.p>
-        <motion.h1 {...rise(1)} className="max-w-[15ch] text-[clamp(31px,5.2vw,70px)] leading-[1.04] tracking-[-0.035em]">
+        <motion.h1 {...rise(1)} className="max-w-[15ch] text-[clamp(26px,7.4vw,34px)] leading-[1.06] tracking-[-0.03em] md:text-[clamp(40px,5.2vw,70px)] md:leading-[1.04] md:tracking-[-0.035em]">
           {profile.headline || 'I build robots, smart devices and the software that runs them.'}
         </motion.h1>
-        <motion.p {...rise(2)} className="mt-5 max-w-[46ch] text-[clamp(17px,.5vw+15px,20px)] text-ink-2">
+        <motion.p {...rise(2)} className="mt-4 max-w-[46ch] text-[15.5px] leading-relaxed text-ink-2 md:mt-5 md:text-[clamp(17px,.5vw+15px,20px)] md:leading-[1.6]">
           {profile.intro}
         </motion.p>
-        <motion.div {...rise(3)} className="mt-7 flex flex-wrap gap-3">
-          <button type="button" onClick={onConnect} className={btn('primary', 'lg', 'flex-[1_1_180px] md:flex-none')}>Say hello</button>
-          <a href="#work" className={btn('glass', 'lg', 'flex-[1_1_180px] md:flex-none')}>See my projects</a>
+        <motion.div {...rise(3)} className="mt-6 flex gap-2.5 md:mt-7 md:gap-3">
+          <button type="button" onClick={onConnect} className={btn('primary', 'md', 'flex-1 px-3 md:flex-none md:min-h-14 md:px-7 md:text-[17px]')}>Say hello</button>
+          <a href="#work" className={btn('glass', 'md', 'flex-1 px-3 md:flex-none md:min-h-14 md:px-7 md:text-[17px]')}>See my projects</a>
         </motion.div>
-        <motion.ul {...rise(4)} aria-label="Quick facts" className="mt-8 flex list-none flex-wrap gap-2.5 p-0">
+        <motion.ul {...rise(4)} aria-label="Quick facts" className="mt-6 flex list-none flex-wrap gap-2 p-0 md:mt-8 md:gap-2.5">
           {[
-            { Icon: GraduationCap, text: 'M.Tech, Data Science' },
-            { Icon: MapPin, text: 'Bengaluru, India' },
-            { Icon: Sparkles, text: 'Open to opportunities' },
-          ].map(({ Icon, text }) => (
-            <li key={text} className="glass-soft flex items-center gap-2 rounded-full px-3.5 py-2 text-[15px] text-ink-2">
-              <Icon size={17} className="text-iris" aria-hidden="true" />{text}
+            { Icon: GraduationCap, text: profile.studyChip || 'M.Tech, Data Science' },
+            { Icon: MapPin, text: profile.city || 'Bengaluru, India' },
+            { Icon: Sparkles, text: profile.status || 'Open to opportunities' },
+          ].filter((f) => f.text).map(({ Icon, text }) => (
+            <li key={text} className="glass-soft flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13.5px] text-ink-2 md:gap-2 md:px-3.5 md:py-2 md:text-[15px]">
+              <Icon size={16} className="shrink-0 text-iris" aria-hidden="true" />{text}
             </li>
           ))}
         </motion.ul>

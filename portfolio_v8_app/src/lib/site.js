@@ -10,10 +10,19 @@ export const PORTFOLIO_URL = V8_BASE + 'index.html';
 export const RESUME_URL = V8_BASE + 'resume.html';
 export const PROFILE_IMG = SHARED_BASE + 'assets/profile.jpg';
 
-export const EMAIL = 'adisharma102000@gmail.com';
-export const PHONE = '+916363350665';
-export const PHONE_LABEL = '+91 63633 50665';
-export const WA_NUMBER = '916363350665';
+// Defaults; portfolio.json → contact.email / contact.phone / contact.whatsappNumber override them (see applyContact).
+export let EMAIL = 'adisharma102000@gmail.com';
+export let PHONE = '+916363350665';
+export let PHONE_LABEL = '+91 63633 50665';
+export let WA_NUMBER = '916363350665';
+
+// Called with the data file's contact block before rendering, so every page uses the saved details.
+export function applyContact(c = {}) {
+  if (c.email) EMAIL = c.email;
+  if (c.phone) { PHONE_LABEL = c.phone; PHONE = '+' + c.phone.replace(/\D/g, ''); }
+  const wa = (c.whatsappNumber || '').replace(/\D/g, '') || PHONE.replace(/\D/g, '');
+  if (wa) WA_NUMBER = wa;
+}
 
 export const asset = (p) => (!p ? '' : /^(https?:|data:)/.test(p) ? p : encodeURI(SHARED_BASE + p));
 

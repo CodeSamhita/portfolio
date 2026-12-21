@@ -109,6 +109,12 @@ export function Viewer({ item, onClose }) {
             <Dialog.Title className="pr-10 text-[clamp(22px,2.2vw,28px)]">{item?.title}</Dialog.Title>
             <Dialog.Description className={item?.desc ? 'text-ink-2' : 'sr-only'}>{item?.desc || 'Photo viewer'}</Dialog.Description>
             {item?.highlight && <p className="rounded-[14px] bg-[#ffd36e]/30 px-3.5 py-3 text-[15px]">{item.highlight}</p>}
+            {(item?.links?.repo || item?.links?.demo) && (
+              <p className="flex flex-wrap gap-2">
+                {item.links.repo && <a href={item.links.repo} target="_blank" rel="noopener" className="rounded-full bg-ink px-3.5 py-1.5 text-sm font-semibold text-white">See the code</a>}
+                {item.links.demo && <a href={item.links.demo} target="_blank" rel="noopener" className="rounded-full bg-iris/12 px-3.5 py-1.5 text-sm font-semibold text-iris-deep">Watch the demo</a>}
+              </p>
+            )}
             {item?.tech?.length > 0 && (
               <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Built with">
                 {item.tech.map((t) => <li key={t} className="rounded-full bg-iris/10 px-3 py-1 text-[13.5px] font-medium text-iris-deep">{t}</li>)}

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import bundled from '../../../portfolio_v7_1/data/portfolio.json';
-import { DATA_URL } from './site.js';
+import { DATA_URL, applyContact } from './site.js';
+
+applyContact(bundled.contact);
 
 // Render immediately from the copy bundled at build time, then swap in the live
 // portfolio.json so edits to that file show up without rebuilding the site.
@@ -10,7 +12,7 @@ export function usePortfolioData() {
     let alive = true;
     fetch(DATA_URL, { cache: 'no-cache' })
       .then((r) => (r.ok ? r.json() : null))
-      .then((json) => { if (alive && json && typeof json === 'object') setData(json); })
+      .then((json) => { if (alive && json && typeof json === 'object') { applyContact(json.contact); setData(json); } })
       .catch(() => {});
     return () => { alive = false; };
   }, []);

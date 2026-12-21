@@ -19,10 +19,10 @@ export function TopBar({ active, onConnect }) {
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 26, restDelta: 0.001 });
   return (
-    <header className="glass fixed left-1/2 top-2.5 z-40 flex h-[58px] w-[min(1180px,calc(100%-20px))] -translate-x-1/2 items-center justify-between gap-4 overflow-hidden rounded-[20px] pl-2.5 pr-2 md:top-3.5 md:h-16 md:w-[min(1180px,calc(100%-28px))] md:rounded-[22px] md:pl-3 md:pr-2.5">
-      <a href="#home" className="flex items-center gap-3 no-underline" aria-label="Aditya Sharma, back to top">
-        <span className="grid size-[38px] place-items-center rounded-xl bg-[linear-gradient(140deg,var(--color-iris),#8a7dff_60%,var(--color-lagoon))] font-display text-sm font-semibold text-white md:size-[42px] md:rounded-[14px]">AS</span>
-        <span className="whitespace-nowrap font-display text-sm font-medium md:text-[15px]">Aditya Sharma</span>
+    <header className="glass fixed inset-x-2.5 top-2.5 z-40 mx-auto flex min-h-[56px] max-w-[1180px] items-center justify-between gap-3 overflow-hidden rounded-[20px] py-1.5 pl-2 pr-1.5 md:inset-x-3.5 md:top-3.5 md:min-h-16 md:rounded-[22px] md:pl-3 md:pr-2.5">
+      <a href="#home" className="flex min-w-0 items-center gap-2.5 no-underline md:gap-3" aria-label="Aditya Sharma, back to top">
+        <span className="grid size-[38px] shrink-0 place-items-center rounded-xl bg-[linear-gradient(140deg,var(--color-iris),#8a7dff_60%,var(--color-lagoon))] font-display text-sm font-semibold text-white md:size-[42px] md:rounded-[14px]">AS</span>
+        <span className="truncate font-display text-[13.5px] font-medium md:text-[15px]">Aditya Sharma</span>
       </a>
 
       <nav aria-label="Sections" className="hidden gap-0.5 md:flex">
@@ -37,9 +37,9 @@ export function TopBar({ active, onConnect }) {
         ))}
       </nav>
 
-      <div className="flex gap-2">
+      <div className="flex shrink-0 gap-2">
         <span className="hidden lg:block"><a href={RESUME_URL} className={btn('ghost', 'sm')}>Resume</a></span>
-        <button type="button" onClick={onConnect} className={btn('primary', 'sm')}>Let's talk</button>
+        <button type="button" onClick={onConnect} className={btn('primary', 'sm', 'max-md:min-h-10 max-md:px-3.5 max-md:text-sm')}>Let's talk</button>
       </div>
 
       <motion.span aria-hidden="true" style={{ scaleX: progress }}
@@ -66,11 +66,11 @@ export function TabBar({ active, onConnect }) {
   }, []);
   return (
     <nav ref={ref} aria-label="Sections"
-      className="glass fixed inset-x-2.5 bottom-[calc(10px+env(safe-area-inset-bottom))] z-45 grid h-[66px] grid-cols-5 items-end rounded-3xl px-1.5 pb-1.5 md:hidden">
+      className="glass fixed inset-x-2.5 bottom-[calc(10px+env(safe-area-inset-bottom))] z-45 grid grid-cols-5 items-end rounded-3xl px-1 pb-1.5 pt-1.5 md:hidden">
       {TABS.map((t, i) =>
         t ? (
           <a key={t.id} href={`#${t.id}`} aria-current={tabActive === t.id ? 'true' : undefined}
-            className={`relative flex h-14 flex-col items-center justify-center gap-0.5 rounded-2xl text-xs font-semibold no-underline transition-colors ${tabActive === t.id ? 'text-iris' : 'text-ink-3'}`}>
+            className={`relative flex min-h-[52px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-2xl py-1 text-[11px] leading-tight font-semibold no-underline transition-colors ${tabActive === t.id ? 'text-iris' : 'text-ink-3'}`}>
             {tabActive === t.id && (
               <motion.span layoutId="tab-pill" className="absolute inset-0 -z-10 rounded-2xl bg-iris/10" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />
             )}
@@ -79,7 +79,7 @@ export function TabBar({ active, onConnect }) {
           </a>
         ) : (
           <button key={i} type="button" onClick={onConnect} aria-label="Contact Aditya"
-            className="relative -top-3.5 flex size-16 flex-col items-center justify-center gap-0.5 justify-self-center rounded-[22px] bg-[linear-gradient(140deg,var(--color-iris),#7e6bff_60%,var(--color-lagoon))] text-xs font-semibold text-white shadow-[0_14px_28px_-10px_rgba(91,76,255,.8)] transition active:scale-95">
+            className="relative -mt-5 flex size-[60px] flex-col items-center justify-center gap-0.5 justify-self-center rounded-[22px] bg-[linear-gradient(140deg,var(--color-iris),#7e6bff_60%,var(--color-lagoon))] text-xs font-semibold text-white shadow-[0_14px_28px_-10px_rgba(91,76,255,.8)] transition active:scale-95">
             <MessageCircle size={24} strokeWidth={2} />
             <span>Talk</span>
           </button>

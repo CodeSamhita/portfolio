@@ -89,7 +89,7 @@
 
 /* ---------- base ---------- */
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
   body {
     @apply bg-mist text-ink font-sans antialiased;
     font-size: clamp(16px, .25vw + 15px, 18px);

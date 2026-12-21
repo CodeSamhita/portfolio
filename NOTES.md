@@ -19,14 +19,18 @@ Aditya: B.Tech CSE (First Class, awarded 28 Nov 2026), now doing an M.Tech in Da
 - v8 development: Node.js LTS (installed 2026-12-21 via winget; on PATH in new shells, else `C:\Program Files\nodejs`).
   `cd portfolio_v8_app; npm install; npm run dev` (preview also serves ../portfolio_v7_1 files) /
   `npm run build` → writes `portfolio_v8/` AND the root `index.html`. Commit both; node_modules is git-ignored.
-- **Edit content:** `npm run dev`, open http://localhost:5173/details.html (dev only, never deployed). Save writes
+- **Edit content:** `npm run dev`, open http://localhost:5173/details.html (dev only, never deployed). A 10-step guided
+  questionnaire (React Hook Form); answers are stored in portfolio.json `answers` and composed into the site fields. Save writes
   `portfolio_v7_1/data/portfolio.json` (backup in `data/backups/`, git-ignored). `.claude/launch.json` "v8-dev" starts it.
 
 ## Structure (v8)
 - Pages: `index.html`→`src/App.jsx`, `resume.html`→`src/Resume.jsx`, `splash.html`→`src/Splash.jsx` (copied to repo root),
   `details.html`→`src/Details.jsx` (dev only). `src/sections/*` · `src/components/*` (Navigation, Dialogs, ContactWays, ui, Tilt, Live)
 - `src/three/` — HeroObject (glass gem + wire shell, drag to spin), BackgroundField (3D blobs, PC only), use3D (off/lite/full).
-- Text for hero/about lives in portfolio.json `profile`; X link in `contact.xUrl`.
+- Text for hero/about lives in portfolio.json `profile` (+ city, status, studyChip for hero chips); contact.email / phone /
+  whatsappNumber / hidePhone / xUrl override the defaults in site.js via `applyContact()`. Projects may have `links.repo/demo`.
+- Phones: Android Chrome scales text with the system font size, so layouts must survive ~340px-equivalent widths: grids use
+  `grid-cols-1` on phones, flex rows have `min-w-0`, html has `overflow-x: clip`, tab bar has no fixed heights.
 - `src/lib/site.js` paths, contact details, wa.me/mailto builders, friendly labels; `usePortfolioData.js` (bundled JSON
   first, then live fetch of `../portfolio_v7_1/data/portfolio.json`), `useActiveSection`.
 - `src/index.css` Tailwind `@theme` tokens + `glass`, `glass-strong`, `glass-soft` utilities.
@@ -72,3 +76,6 @@ Aditya: B.Tech CSE (First Class, awarded 28 Nov 2026), now doing an M.Tech in Da
 - 2026-12-21 — Verified details against certificate images and v6/v7: IEEE paper venue fixed to MIT Bengaluru (5–6 Mar 2026,
   full title), certificate cards relabelled (30 Days of Python/Udemy 2024, Ethical Hacking/SREC 2021) with dates,
   resume RoboDog project restored, v7.1 inline fallback data synced with portfolio.json.
+- 2026-12-21 — Details form rebuilt as guided questions with choices (incl. old-version values and v6 items to add);
+  fixed its render loop. Phone scaling pass: header, hero (smaller headline, side-by-side buttons, compact chips),
+  tab bar, contact section overflow.

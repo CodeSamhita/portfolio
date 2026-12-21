@@ -22,16 +22,16 @@ export default function ContactWays({ contact = {}, compact = false }) {
   };
 
   return (
-    <div className="grid gap-2.5">
+    <div className="grid grid-cols-1 gap-2.5">
       <a className={row} href={waLink(hello)} target="_blank" rel="noopener">
         <span className={`${big} bg-wa`}><WhatsAppIcon /></span>
         <span className="min-w-0"><b className="block">Chat on WhatsApp</b><small className="block text-sm text-ink-3">Fastest way to reach me</small></span>
       </a>
 
       <div className="flex gap-2.5">
-        <a className={`${row} flex-1`} href={mailLink('Hello from your portfolio', hello)}>
+        <a className={`${row} min-w-0 flex-1`} href={mailLink('Hello from your portfolio', hello)}>
           <span className={`${big} bg-iris`}><Mail size={22} /></span>
-          <span className="min-w-0"><b className="block">Send an email</b><small className="block truncate text-sm text-ink-3">{EMAIL}</small></span>
+          <span className="min-w-0 flex-1"><b className="block">Send an email</b><small className="block truncate text-sm text-ink-3">{EMAIL}</small></span>
         </a>
         <button type="button" onClick={onCopy} aria-label="Copy email address"
           className="grid w-[54px] shrink-0 place-items-center rounded-[18px] border border-white/85 bg-white/65 text-ink-2 transition hover:bg-white hover:text-iris">
@@ -39,26 +39,26 @@ export default function ContactWays({ contact = {}, compact = false }) {
         </button>
       </div>
 
-      {!compact && (
+      {!compact && !contact.hidePhone && (
         <a className={row} href={`tel:${PHONE}`}>
           <span className={`${big} bg-[#ff7a59]`}><Phone size={21} /></span>
           <span><b className="block">Call me</b><small className="block text-sm text-ink-3">{PHONE_LABEL}</small></span>
         </a>
       )}
 
-      <div className="grid grid-cols-3 gap-2.5">
+      <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
         <a className={tile} href={contact.linkedinUrl} target="_blank" rel="noopener">
           <span className={`${small} bg-[#0a66c2]`}><LinkedInIcon size={19} /></span>
-          <b className="text-[15px]">LinkedIn</b>
+          <b className="max-w-full truncate text-[13.5px] sm:text-[15px]">LinkedIn</b>
         </a>
         <a className={tile} href={contact.githubUrl} target="_blank" rel="noopener">
           <span className={`${small} bg-[#1f2430]`}><GitHubIcon size={20} /></span>
-          <b className="text-[15px]">GitHub</b>
+          <b className="max-w-full truncate text-[13.5px] sm:text-[15px]">GitHub</b>
         </a>
-        <a className={tile} href={contact.instagramUrl} target="_blank" rel="noopener">
+        {contact.instagramUrl && <a className={tile} href={contact.instagramUrl} target="_blank" rel="noopener">
           <span className={`${small} bg-[linear-gradient(135deg,#f9a03f,#e1306c_55%,#8a3ab9)]`}><InstagramIcon size={19} /></span>
-          <b className="text-[15px]">Instagram</b>
-        </a>
+          <b className="max-w-full truncate text-[13.5px] sm:text-[15px]">Instagram</b>
+        </a>}
       </div>
 
       <a className={row} href={RESUME_URL}>
