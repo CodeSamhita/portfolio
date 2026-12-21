@@ -11,8 +11,8 @@ import { EMAIL, PHONE, PHONE_LABEL, PORTFOLIO_URL, PROFILE_IMG, groupName } from
 const OBJECTIVE =
   'Computer Science engineer, now pursuing an M.Tech in Data Science, who builds complete systems end to end: embedded firmware, full-stack web and applied robotics. Comfortable taking an idea from a breadboard and a blank repository to a working, dependable product. Keen to join a team where hardware, software and data meet, and to keep learning by building.';
 const PUBLICATION =
-  '"AI-Powered Autonomous Security Robotic Dog with Integrated Face Recognition", presented at IEEE NQComp-2026, Manipal Institute of Technology (MAHE). Co-authored.';
-const SELECTED = ['Autonomous Security RoboDog', 'Smart Switch — LEO', 'Smart Tank Monitor — AquaNode', 'Interactive Humanoid', 'AI-Driven Smart Traffic Management'];
+  '"Design and Implementation of AI-Powered Autonomous Security Robotic Dog with Integrated Face Recognition", presented at NQComp-2026 (IEEE Computer Society), Manipal Institute of Technology, Bengaluru (MAHE), 5–6 March 2026. Co-authored.';
+const SELECTED = ['Autonomous RoboDog', 'Smart Switch — LEO', 'Smart Tank Monitor — AquaNode', 'Interactive Humanoid', 'AI-Driven Smart Traffic Management'];
 
 const panel = 'glass rounded-panel p-[clamp(20px,3vw,36px)] print:rounded-none print:border-0 print:bg-transparent print:p-0 print:shadow-none print:backdrop-blur-none';
 const h2 = 'mb-4 text-[clamp(19px,1.6vw,23px)] font-medium';

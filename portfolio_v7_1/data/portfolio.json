@@ -163,7 +163,7 @@
         "assets/projects/robodog/3.png"
       ],
       "desc": "A security quadruped that detects and follows a recognised face in real time using on-board computer vision.",
-      "highlight": "Basis of the IEEE NQComp-2026 research paper (MIT Manipal).",
+      "highlight": "Basis of the IEEE NQComp-2026 research paper (MIT Bengaluru).",
       "tech": [
         "Python",
         "OpenCV",
@@ -401,7 +401,7 @@
   "highlights": [
     "Best Mentor — Presidency University, for the WALL-E project at the 5th Innovative Project Expo 2024.",
     "Student Project Expo 2024 — WALL-E selected in the Top 25 of 450 projects.",
-    "IEEE NQComp-2026 — co-authored & presented a paper at MIT Manipal (MAHE).",
+    "IEEE NQComp-2026 — co-authored & presented a research paper at MIT Bengaluru (MAHE), March 2026.",
     "Anveshan 2024 (South Zone) — robotics research, Presidency University.",
     "Inventra'25 — Capstone Project Expo, Presidency School of CSE.",
     "TekBiz@SJP 2022 — 1st Prize, Treasure Hunt (state-level college fest)."
@@ -409,52 +409,53 @@
   "certs": [
     "Complete Front-End Web Development — Udemy (2025)",
     "Data Visualization Techniques — Infosys Springboard (2025)",
-    "30 Days of Python — Udemy",
+    "30 Days of Python — Udemy (2024)",
     "Machine Learning with Python — SimpliLearn SkillUP",
     "Problem Solving & DSA using Java — CodeChef",
     "Introduction to ROS 2 & Robotic Simulation",
-    "AWS Workshop — Brainovision (2022)",
-    "Cyber Security, Hands-On — RRIMS (2021)"
+    "AWS Workshop — Brainovision & RR Polytechnic (2022)",
+    "Cyber Security, Hands-On — RRIMS (2021)",
+    "Footprints & Counter-Measures in Ethical Hacking — Sri Ramakrishna Engineering College (2021)"
   ],
   "certImages": [
     {
       "name": "IEEE NQComp-2026",
-      "issuer": "RoboDog Research Paper · MIT Manipal",
+      "issuer": "RoboDog research paper · MIT Bengaluru, Mar 2026",
       "image": "assets/certs/ieee-robodog.png"
     },
     {
       "name": "Best Mentor",
-      "issuer": "Presidency University",
+      "issuer": "Presidency University · Dec 2024",
       "image": "assets/certs/best-mentor.png"
     },
     {
       "name": "Inventra’25",
-      "issuer": "Capstone Project Expo",
+      "issuer": "Capstone Project Expo · Nov 2025",
       "image": "assets/certs/inventra25.png"
     },
     {
       "name": "Front-End Web Development",
-      "issuer": "Udemy",
+      "issuer": "Udemy · Apr 2025",
       "image": "assets/certs/front-end.png"
     },
     {
       "name": "Data Visualization Techniques",
-      "issuer": "Infosys Springboard",
+      "issuer": "Infosys Springboard · Apr 2025",
       "image": "assets/certs/data-viz.png"
     },
     {
       "name": "AWS Workshop",
-      "issuer": "Brainovision",
+      "issuer": "Brainovision & RR Polytechnic · Jul 2022",
       "image": "assets/certs/aws.png"
     },
     {
-      "name": "Python & Application Development",
-      "issuer": "Course Certificate",
+      "name": "30 Days of Python",
+      "issuer": "Udemy · Feb 2024",
       "image": "assets/certs/python.png"
     },
     {
-      "name": "Ethical Hacking",
-      "issuer": "Footprints & Counter-Measures",
+      "name": "Ethical Hacking: Footprints & Counter-Measures",
+      "issuer": "Sri Ramakrishna Engineering College · May 2021",
       "image": "assets/certs/ethical-hacking.png"
     }
   ],
