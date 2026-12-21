@@ -46,6 +46,17 @@ Aditya: B.Tech CSE (First Class, awarded 28 Nov 2026), now doing an M.Tech in Da
 - v7.1 fixes (2026-12-21): overlays outside `<main>`, mailto contact form, image discovery limited to numbered folders.
 
 ## Known issues / TODO
+- **Facts to confirm with Aditya** (older versions disagree; current data kept as-is):
+  phone in v6 resumes +91 82174 50041 vs +91 63633 50665 now · B.Tech CGPA 7.56 / 8.76 (v6) vs 7.70 now ·
+  Diploma 68% (v6, = First Class in Karnataka?) vs "Second Class", years 2018–2022 vs Apr 2018–Mar 2023 ·
+  MakerSpace Jul vs Aug 2024, "Present" vs "Mar 2026", mentored 10+ vs 50+ · Student Project Expo 2024 project:
+  WALL-E vs "Humanoid AI & Healthcare Platform" · Instagram visionary_adi (v6) / sanatan.simha (v7) / adityasharma.ds (now).
+- **In v6 but missing now** (add via details form if wanted): Best Innovator Award 2025, NCC 'A' Certificate 2013,
+  NSCSC Certificate of Merit 2014, TekBiz 2022 coding + photo-editing prizes, certs Data Exploration & Visualization
+  (SREC 2021), Python & Application Development (RedTron 2020), EnVision 2025 (IITM RP); skills PHP, SQL, MySQL,
+  Power BI, Tinkercad; projects Interactive Portfolio Website, Lab Management System with AI Chatbot; Matriculation.
+- v6 resume says "Winner at Inventra'25" but the certificate strikes out "Winner" (participation) — current wording is right.
+- `1/` folder (exam/seat lookup pages) publishes other students' names/emails on the public site — owner to review.
 - M.Tech entry in portfolio.json says "Ongoing" — waiting for start year / expected finish from Aditya.
 - LinkedIn URL differs: splash uses `/in/aditya-sharma-profile`, data uses `/in/aditya-sharma-8679802b3`. Confirm which is current.
 - Degree certificate photo NOT added to the site (shows parents' names, UID, DC number) — ask before publishing / blur those.
@@ -58,3 +69,6 @@ Aditya: B.Tech CSE (First Class, awarded 28 Nov 2026), now doing an M.Tech in Da
   Added M.Tech (Ongoing) and B.Tech First Class / award date to portfolio.json. Tested PC + phone widths, no console errors.
 - 2026-12-21 — Added 3D (R3F hero object + background, tilt cards, coverflow certs, flip Moments), live activity (autoplay,
   ribbon, reveals), endless certificate loop, v8 landing + resume, updated roles/titles to M.Tech, details editor form.
+- 2026-12-21 — Verified details against certificate images and v6/v7: IEEE paper venue fixed to MIT Bengaluru (5–6 Mar 2026,
+  full title), certificate cards relabelled (30 Days of Python/Udemy 2024, Ethical Hacking/SREC 2021) with dates,
+  resume RoboDog project restored, v7.1 inline fallback data synced with portfolio.json.

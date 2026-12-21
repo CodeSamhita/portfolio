@@ -87,3 +87,11 @@ Added `NOTES.md`, `CHAT_LOG.md`, `.claude/launch.json`. Nothing committed.
 **User:** is it ready. i'll comit.
 
 **Reply (summary):** Checked git status: ready. 64 files to commit (built `portfolio_v8/`, root `index.html`, `portfolio_v8_app/` source, data/notes changes, `index-v7-splash.html`); `node_modules/` and data backups are ignored. Gave the commit/push commands and the rebuild-before-commit reminder.
+
+**User:** veyfy the details and information everywhere.
+
+**User (mid-turn):** also corss check with previous versions.
+
+**User (mid-turn):** from v6
+
+**Reply (summary):** Checked every page and the data file against the certificate images and against v6, v7 and v7.1. Fixed: the IEEE paper venue (MIT Bengaluru, 5–6 Mar 2026, per the certificate and v6; v7 had introduced "MIT Manipal"), the full paper title on the resume, two mislabelled certificate cards (Udemy "30 Days of Python" 2024; SREC "Footprints & Counter-Measures in Ethical Hacking" 2021), dates on all certificate cards, the resume dropping the RoboDog project (name mismatch), and synced v7.1's built-in fallback data. Rebuilt and verified. Listed conflicts for Aditya to confirm (phone, CGPA, diploma grade/years, MakerSpace dates, mentee count, expo project, Instagram, LinkedIn, M.Tech years) and items in v6 missing now; noted that v6's "Winner at Inventra'25" contradicts the certificate. Flagged the `1/` folder publishing other students' data.
