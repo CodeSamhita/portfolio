@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=1024">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Aditya Sharma — Loading Portfolio</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,7 +84,9 @@
             height: 100vh;
             display: flex;
             justify-content: center;
+            /* "safe" keeps the card's top reachable when the screen is shorter than the card */
             align-items: center;
+            align-items: safe center;
             overflow-y: auto;
         }
 
@@ -244,7 +246,7 @@
             style="background: rgba(28,24,19,0.55); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 30px 60px -24px rgba(0,0,0,0.7);">
             <div class="p-8 sm:p-10 text-center">
                 <img class="w-28 h-28 sm:w-32 sm:h-32 rounded-full mx-auto mb-5 border-4 profile-pulse"
-                    src="../assets/profile.jpg" alt="Profile Picture"
+                    src="portfolio_v7_1/assets/profile.jpg" alt="Profile Picture"
                     onerror="this.onerror=null;this.src='https://placehold.co/200x200/0d0a06/eaa64f?text=AS';">
 
                 <h1 class="serif text-3xl sm:text-4xl font-medium mb-1" style="color: var(--ink); letter-spacing: -0.01em;">
@@ -377,11 +379,13 @@
         }
 
         function connectParticles() {
+            const maxD = (canvas.width / 7) * (canvas.height / 7);
             for (let a = 0; a < particles.length; a++) {
-                for (let b = a; b < particles.length; b++) {
+                for (let b = a + 1; b < particles.length; b++) {
                     let d = ((particles[a].x - particles[b].x) ** 2) + ((particles[a].y - particles[b].y) ** 2);
-                    if (d < (canvas.width / 7) * (canvas.height / 7)) {
-                        let o = 1 - (d / 20000);
+                    if (d < maxD) {
+                        // fade relative to the same threshold used above, so opacity stays in 0..1
+                        let o = 1 - (d / maxD);
                         ctx.strokeStyle = `rgba(235, 167, 80, ${o * 0.3})`;
                         ctx.lineWidth = 1;
                         ctx.beginPath();
@@ -509,10 +513,13 @@
                 const { left, top, width, height } = tiltCard.getBoundingClientRect();
                 const x = e.clientX - left - width / 2;
                 const y = e.clientY - top - height / 2;
+                // the idle float animation owns `transform` and would override the tilt
+                tiltCard.style.animation = 'none';
                 tiltCard.style.transform = `perspective(1500px) rotateX(${(y / height) * -20}deg) rotateY(${(x / width) * 20}deg) scale3d(1.02, 1.02, 1.02)`;
             });
             tiltCard.addEventListener('mouseleave', () => {
-                tiltCard.style.transform = 'perspective(1500px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+                tiltCard.style.transform = '';
+                tiltCard.style.animation = '';
             });
 
             // Share button
@@ -525,19 +532,31 @@
                 if (navigator.share) {
                     try { await navigator.share(shareData); } catch (err) { /* cancelled */ }
                 } else {
-                    const ta = document.createElement('textarea');
-                    ta.value = window.location.href;
-                    document.body.appendChild(ta);
-                    ta.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(ta);
+                    let ok = false;
+                    try {
+                        if (navigator.clipboard && window.isSecureContext) {
+                            await navigator.clipboard.writeText(window.location.href);
+                            ok = true;
+                        }
+                    } catch (err) { /* fall back below */ }
+                    if (!ok) {
+                        const ta = document.createElement('textarea');
+                        ta.value = window.location.href;
+                        document.body.appendChild(ta);
+                        ta.select();
+                        try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+                        document.body.removeChild(ta);
+                    }
+                    shareToast.textContent = ok ? 'Link Copied Successfully!' : 'Copy failed — please copy the address bar.';
                     shareToast.classList.add('show');
                     setTimeout(() => shareToast.classList.remove('show'), 2000);
                 }
             });
 
             window.addEventListener('mousemove', (e) => { mouse.x = e.x; mouse.y = e.y; });
-            window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
+            // only clear when the pointer actually leaves the window (relatedTarget is null),
+            // not every time it crosses from one element to another
+            window.addEventListener('mouseout', (e) => { if (!e.relatedTarget) { mouse.x = null; mouse.y = null; } });
             window.addEventListener('resize', resizeCanvas);
 
             resizeCanvas();

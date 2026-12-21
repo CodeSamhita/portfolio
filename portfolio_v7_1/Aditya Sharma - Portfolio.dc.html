@@ -1047,8 +1047,8 @@
           <button type="submit" style="align-self: flex-start; padding: 14px 30px; background: #eaa64f; color: #13100c; font-weight: 600; font-size: clamp(13.5px, 1.4vw, 15px); border: none; cursor: pointer; transition: transform 0.2s; border-radius: 9px;" style-hover="transform: translateY(-2px);">{{ sendLabel }}</button>
           <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
             <div role="status" style="display: flex; align-items: flex-start; gap: 10px; padding: 13px 15px; background: rgba(235,167,80,0.08); border: 1px solid rgba(235,167,80,0.3); border-radius: 10px; animation: dropdownIn 0.3s cubic-bezier(.2,.8,.2,1);">
-              <span style="color: #eaa64f; flex-shrink: 0; font-size: 15px; line-height: 1.4;">⚠</span>
-              <span style="font-size: clamp(12.5px, 1.3vw, 13.5px); line-height: 1.55; color: #d8d0c3;">Messaging service is temporarily unavailable. Please reach me directly via email or WhatsApp listed on the left.</span>
+              <span style="color: #eaa64f; flex-shrink: 0; font-size: 15px; line-height: 1.4;">✓</span>
+              <span style="font-size: clamp(12.5px, 1.3vw, 13.5px); line-height: 1.55; color: #d8d0c3;">Your mail app should now open with the message filled in — just hit send. If nothing opened, reach me via email or WhatsApp on the left.</span>
             </div>
           </sc-if>
         </form>
@@ -1063,6 +1063,10 @@
       </div>
     </footer>
 
+  </main>
+
+    <!-- Overlays live outside <main>: main's z-index:1 stacking context would otherwise
+         keep them underneath the fixed header (z-index 50). -->
     <!-- ===== LIGHTBOX ===== -->
     <sc-if value="{{ lbOpen }}" hint-placeholder-val="{{ false }}">
       <div onClick="{{ lbClose }}" style="position: fixed; inset: 0; z-index: 200; background: rgba(10,8,6,0.92); backdrop-filter: blur(10px); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: clamp(16px, 4vw, 48px); cursor: zoom-out; animation: lbFade 0.28s ease;">
@@ -1159,7 +1163,6 @@
       </div>
     </sc-if>
 
-  </main>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900},&quot;showAvailability&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Hero&quot;},&quot;gridLines&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Background&quot;}}">
@@ -1179,8 +1182,10 @@ class Component extends DCLogic {
   // when fetch is unavailable (e.g. file:// offline — discovery is optional there).
   probeImg(url) {
     if (window.fetch) {
+      // Retry with GET only when the server refuses HEAD itself (405/501) —
+      // a plain 404 means the file is missing, so don't probe it twice.
       return fetch(url, { method: 'HEAD' })
-        .then((r) => (r.ok ? true : fetch(url).then((g) => g.ok).catch(() => false)))
+        .then((r) => (r.ok ? true : (r.status === 405 || r.status === 501) ? fetch(url).then((g) => g.ok).catch(() => false) : false))
         .catch(() => false);
     }
     return new Promise((res) => {
@@ -1231,7 +1236,7 @@ class Component extends DCLogic {
     let max = 0;
     (seedUrls || []).forEach((u) => {
       if (u.indexOf(folder + '/') !== 0) return;
-      const m = u.slice(folder.length + 1).match(/^(\d+)\./);
+      const m = u.slice(folder.length + 1).match(/^(\d{1,3})\./); // 1–999 only: camera/timestamp names aren't a sequence
       if (m) max = Math.max(max, parseInt(m[1], 10));
     });
     return max;
@@ -1240,7 +1245,15 @@ class Component extends DCLogic {
   async runDiscovery(folders) {
     const extra = {};
     for (const f of folders) {
-      const start = this.maxIndexFor(f.folder, f.seed) + 1;
+      const max = this.maxIndexFor(f.folder, f.seed);
+      // Only folders that already follow the 1.jpg, 2.jpg… convention are scanned;
+      // folders of camera-named photos would just produce a burst of 404s.
+      if (!max) continue;
+      const start = max + 1;
+      // skip a folder already scanned from this index (discovery re-runs after the JSON loads)
+      this._scanned = this._scanned || {};
+      if (this._scanned[f.folder] === start) continue;
+      this._scanned[f.folder] = start;
       const found = await this.discoverSeq(f.folder, start, this.extsFor(f.seed));
       if (found.length) extra[f.folder] = found;
     }
@@ -1388,6 +1401,7 @@ class Component extends DCLogic {
 
   openLightbox(list, i) {
     if (!list || !list.length) return;
+    this.hideCertPreview();
     if (this._lbTimer) clearTimeout(this._lbTimer);
     this.setState({ lb: { list, i: i || 0 } });
     document.body.style.overflow = 'hidden';
@@ -1498,7 +1512,9 @@ class Component extends DCLogic {
     }, { threshold: 0.12, rootMargin: '0px 0px -24% 0px' });
     this.observeReveals();
 
-    this._spyIds = ['home', 'about', 'skills', 'journey', 'work', 'moments', 'contact'];
+    // 'moments' has no nav link of its own, so it is left out: Work stays
+    // highlighted through it instead of the indicator vanishing.
+    this._spyIds = ['home', 'about', 'skills', 'journey', 'work', 'contact'];
     this.updateActiveSection();
     // Drive the deterministic section picker from an IntersectionObserver as well as
     // the scroll event. The observer fires on every kind of scroll (wheel, keyboard,
@@ -1515,6 +1531,7 @@ class Component extends DCLogic {
     this.setupTilt();
     this.setupCube();
     this.startTyping();
+    this.setupCertHover();
 
     this._bar = document.querySelector('[data-progress]');
     this._glow = document.querySelector('[data-glow]');
@@ -1538,6 +1555,7 @@ class Component extends DCLogic {
         pill.style.padding = cond ? '7px 10px 7px 14px' : '9px 12px 9px 16px';
         this.updateNavIndicator();
       }
+      if (this._certWrap) this.hideCertPreview();
       this.updateCertFocus();
       this.updateActiveSection();
     };
@@ -1619,6 +1637,21 @@ class Component extends DCLogic {
     prev.style.visibility = 'visible';
     // animate in on the next frame
     requestAnimationFrame(() => { prev.style.opacity = '1'; prev.style.transform = 'scale(1)'; });
+  }
+
+  // Desktop (real hover): one delegated listener pops the shared preview over the
+  // hovered certificate and hides it when the pointer leaves every certificate.
+  setupCertHover() {
+    if (!window.matchMedia || !window.matchMedia('(hover: hover)').matches) return;
+    this.buildCertPreview();
+    this._onCertHover = (e) => {
+      if (window.innerWidth <= 900 || this.state.lb) { if (this._certWrap) this.hideCertPreview(); return; }
+      const wrap = e.target && e.target.closest ? e.target.closest('[data-cert-wrap]') : null;
+      if (wrap === this._certWrap) return;
+      if (wrap) this.showCertPreview(wrap);
+      else this.hideCertPreview();
+    };
+    document.addEventListener('mouseover', this._onCertHover);
   }
 
   hideCertPreview() {
@@ -1710,7 +1743,9 @@ class Component extends DCLogic {
     if (this._scrollRaf) cancelAnimationFrame(this._scrollRaf);
     if (this._lbTimer) clearTimeout(this._lbTimer);
     if (this._navIndTimer) clearTimeout(this._navIndTimer);
+    if (this._sentTimer) clearTimeout(this._sentTimer);
     if (this._onCertHover) document.removeEventListener('mouseover', this._onCertHover);
+    if (this._certPreview && this._certPreview.parentNode) this._certPreview.parentNode.removeChild(this._certPreview);
     if (this._onPageHide) window.removeEventListener('pagehide', this._onPageHide);
     this.releasePreloads();
     if (this._onKey) window.removeEventListener('keydown', this._onKey);
@@ -1769,17 +1804,25 @@ class Component extends DCLogic {
     const el = document.querySelector('[data-typed-text]');
     if (!el) return;
     let ri = 0, ci = 0, deleting = false;
+    // read roles at tick time: the inline data only becomes reachable after the
+    // first render, so the constructor's copy may still be the hard-coded fallback
+    const roles = () => {
+      const r = this.data().roles;
+      return (r && r.length) ? r : this._roles;
+    };
     const tick = () => {
-      const word = this._roles[ri];
+      const list = roles();
+      if (ri >= list.length) ri = 0;
+      const word = list[ri];
       if (!deleting) {
         ci++;
         el.textContent = word.slice(0, ci);
-        if (ci === word.length) { deleting = true; this._typeTimer = setTimeout(tick, 1500); return; }
+        if (ci >= word.length) { ci = word.length; deleting = true; this._typeTimer = setTimeout(tick, 1500); return; }
         this._typeTimer = setTimeout(tick, 70);
       } else {
         ci--;
         el.textContent = word.slice(0, ci);
-        if (ci === 0) { deleting = false; ri = (ri + 1) % this._roles.length; this._typeTimer = setTimeout(tick, 320); return; }
+        if (ci === 0) { deleting = false; ri = (ri + 1) % list.length; this._typeTimer = setTimeout(tick, 320); return; }
         this._typeTimer = setTimeout(tick, 35);
       }
     };
@@ -1790,16 +1833,24 @@ class Component extends DCLogic {
     const wrap = this.tiltRef.current;
     if (!wrap) return;
     let raf = null;
+    const baseAnim = wrap.style.animation; // the inline "floaty" idle animation, restored on leave
     const onMove = (e) => {
       const r = wrap.getBoundingClientRect();
       const px = (e.clientX - r.left) / r.width - 0.5;
       const py = (e.clientY - r.top) / r.height - 0.5;
       if (raf) cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
+        // the idle "floaty" CSS animation owns `transform` and would override the
+        // inline tilt, so pause it while the pointer is over the portrait
+        wrap.style.animation = 'none';
         wrap.style.transform = 'perspective(900px) rotateY(' + (px * 10) + 'deg) rotateX(' + (-py * 10) + 'deg) scale(1.02)';
       });
     };
-    const onLeave = () => { wrap.style.transform = ''; };
+    const onLeave = () => {
+      if (raf) { cancelAnimationFrame(raf); raf = null; }
+      wrap.style.transform = '';
+      wrap.style.animation = baseAnim;
+    };
     wrap.addEventListener('pointermove', onMove);
     wrap.addEventListener('pointerleave', onLeave);
     this._cleanups.push(() => {
@@ -2125,8 +2176,22 @@ class Component extends DCLogic {
       backToCategories: () => this.setState({ skill: { group: null, item: null } }),
       closeSkill: () => this.closeSkill(),
       sent: this.state.sent,
-      sendLabel: this.state.sent ? 'Service temporarily unavailable' : 'Send message',
-      onSubmit: (e) => { e.preventDefault(); this.setState({ sent: true }); },
+      sendLabel: this.state.sent ? 'Opening your mail app…' : 'Send message',
+      // No backend on a static page: hand the message to the visitor's mail client.
+      onSubmit: (e) => {
+        e.preventDefault();
+        const f = e.currentTarget || e.target;
+        const fields = f && f.querySelectorAll ? f.querySelectorAll('input, textarea') : [];
+        const name = fields[0] ? fields[0].value.trim() : '';
+        const from = fields[1] ? fields[1].value.trim() : '';
+        const msg = fields[2] ? fields[2].value.trim() : '';
+        const subject = 'Portfolio enquiry' + (name ? ' from ' + name : '');
+        const body = msg + '\n\n— ' + name + (from ? ' (' + from + ')' : '');
+        window.location.href = 'mailto:adisharma102000@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        this.setState({ sent: true });
+        if (this._sentTimer) clearTimeout(this._sentTimer);
+        this._sentTimer = setTimeout(() => this.setState({ sent: false }), 8000);
+      },
     };
   }
 }
