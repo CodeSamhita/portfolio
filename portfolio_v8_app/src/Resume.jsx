@@ -57,14 +57,15 @@ export default function Resume() {
             <section className={panel}>
               <h2 className={h2}>Experience</h2>
               <ol className="m-0 flex list-none flex-col gap-5 p-0">
-                {(data.experience || []).map((x) => (
+                {(data.experience || []).filter((x) => x.resume !== false).map((x) => (
                   <li key={x.role + x.period} className="relative border-l-2 border-iris/30 pl-4 print:break-inside-avoid">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-3">
                       <h3 className="text-[17px] font-medium">{x.role}</h3>
                       <span className="text-sm font-semibold text-iris">{x.period}</span>
                     </div>
                     <p className="text-[15px] text-ink-3">{x.org}</p>
-                    <p className="mt-1.5 text-[15px] text-ink-2">{x.point}</p>
+                    {x.point && <p className="mt-1.5 text-[15px] text-ink-2">{x.point}</p>}
+                    {x.details?.length > 0 && <ul className="m-0 mt-1 list-disc pl-5 text-[14.5px] text-ink-2">{x.details.map((d) => <li key={d}>{d}</li>)}</ul>}
                   </li>
                 ))}
               </ol>
@@ -97,11 +98,12 @@ export default function Resume() {
             <section className={panel}>
               <h2 className={h2}>Education</h2>
               <ol className="m-0 flex list-none flex-col gap-4 p-0">
-                {(data.education || []).map((e) => (
+                {(data.education || []).filter((e) => e.resume !== false).map((e) => (
                   <li key={e.title} className="print:break-inside-avoid">
                     <p className="text-sm font-semibold text-lagoon-deep">{e.span}</p>
                     <h3 className="mt-0.5 text-[15.5px] font-medium">{e.title}</h3>
                     <p className="text-[14.5px] text-ink-3">{e.place}</p>
+                    {e.details?.length > 0 && <ul className="m-0 mt-1 list-disc pl-5 text-[14px] text-ink-2">{e.details.map((d) => <li key={d}>{d}</li>)}</ul>}
                   </li>
                 ))}
               </ol>

@@ -19,16 +19,22 @@ Aditya: B.Tech CSE (First Class, awarded 28 Nov 2026), now doing an M.Tech in Da
 - v8 development: Node.js LTS (installed 2026-12-21 via winget; on PATH in new shells, else `C:\Program Files\nodejs`).
   `cd portfolio_v8_app; npm install; npm run dev` (preview also serves ../portfolio_v7_1 files) /
   `npm run build` → writes `portfolio_v8/` AND the root `index.html`. Commit both; node_modules is git-ignored.
-- **Edit content:** `npm run dev`, open http://localhost:5173/details.html (dev only, never deployed). A 10-step guided
-  questionnaire (React Hook Form); answers are stored in portfolio.json `answers` and composed into the site fields. Save writes
-  `portfolio_v7_1/data/portfolio.json` (backup in `data/backups/`, git-ignored). `.claude/launch.json` "v8-dev" starts it.
-
-## Structure (v8)
+- **Edit content:** `npm run dev`, open http://localhost:5173/details.html (dev only, never deployed). A database-style
+  manager: every section is a list of entries with view-all-details, edit (side panel, all fields optional, "your own
+  details" rows), duplicate, hide/show, move, delete with Undo (Ctrl+Z), add from older versions, search, open/download
+  a file. Sections/fields live in `src/details/schema.js`; `src/details/model.js` converts data ⇄ records
+  (portfolio.json → `answers: { v: 2, db }`). Save writes portfolio.json (backup kept); if the dev server can't be
+  reached, Save fades with a "Can't reach the server" note and Download still works.
 - Pages: `index.html`→`src/App.jsx`, `resume.html`→`src/Resume.jsx`, `splash.html`→`src/Splash.jsx` (copied to repo root),
   `details.html`→`src/Details.jsx` (dev only). `src/sections/*` · `src/components/*` (Navigation, Dialogs, ContactWays, ui, Tilt, Live)
 - `src/three/` — HeroObject (glass gem + wire shell, drag to spin), BackgroundField (3D blobs, PC only), use3D (off/lite/full).
 - Text for hero/about lives in portfolio.json `profile` (+ city, status, studyChip for hero chips); contact.email / phone /
   whatsappNumber / hidePhone / xUrl override the defaults in site.js via `applyContact()`. Projects may have `links.repo/demo`.
+- Features that need a server stay visible but faded with a "Can't reach the server" note: the contact form's
+  "Send here" (needs `contact.messageEndpoint`, e.g. a Formspree link, set in the editor's Contact section) and the
+  editor's Save. WhatsApp/email work without any server.
+- Education/experience can carry `details[]` (shown on timeline + resume) and `resume: false`; projects can carry
+  problem/outcome/extra (shown in the project viewer).
 - Phones: Android Chrome scales text with the system font size, so layouts must survive ~340px-equivalent widths: grids use
   `grid-cols-1` on phones, flex rows have `min-w-0`, html has `overflow-x: clip`, tab bar has no fixed heights.
 - `src/lib/site.js` paths, contact details, wa.me/mailto builders, friendly labels; `usePortfolioData.js` (bundled JSON
@@ -79,3 +85,5 @@ Aditya: B.Tech CSE (First Class, awarded 28 Nov 2026), now doing an M.Tech in Da
 - 2026-12-21 — Details form rebuilt as guided questions with choices (incl. old-version values and v6 items to add);
   fixed its render loop. Phone scaling pass: header, hero (smaller headline, side-by-side buttons, compact chips),
   tab bar, contact section overflow.
+- 2026-12-22 — Editor rebuilt as a CRUD manager (13 sections, ~30 education questions). Contact form: "What are you
+  reaching out about?" with 6 options + Other, optional reply field, faded "Send here" until a form service is set.

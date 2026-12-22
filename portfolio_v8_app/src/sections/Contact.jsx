@@ -1,14 +1,18 @@
 import { useRef, useState } from 'react';
-import { Mail } from 'lucide-react';
+import { CloudOff, Mail, Send } from 'lucide-react';
 import ContactWays from '../components/ContactWays.jsx';
 import { WhatsAppIcon } from '../components/BrandIcons.jsx';
 import { btn, useToast } from '../components/ui.jsx';
-import { mailLink, waLink } from '../lib/site.js';
+import { MESSAGE_ENDPOINT, mailLink, waLink } from '../lib/site.js';
 
 const REASONS = [
-  { value: 'a job or internship', label: 'Job or internship' },
-  { value: 'working together on a project', label: 'Working together' },
+  { value: 'a job opening', label: 'A job' },
+  { value: 'an internship', label: 'An internship' },
+  { value: 'collaborating on a project', label: 'Project collaboration' },
+  { value: 'freelance work', label: 'Freelance work' },
+  { value: 'mentoring or a talk', label: 'Mentoring or a talk' },
   { value: 'just saying hi', label: 'Just saying hi' },
+  { value: 'other', label: 'Other' },
 ];
 
 const input =
@@ -18,22 +22,42 @@ export default function Contact({ contact }) {
   const toast = useToast();
   const formRef = useRef(null);
   const [errors, setErrors] = useState({});
+  const [reason, setReason] = useState(REASONS[0].value);
+  const [sending, setSending] = useState(false);
+  // "Send here" needs a form service. Without one (or when it can't be reached) the option stays, faded.
+  const [serverDown, setServerDown] = useState(!MESSAGE_ENDPOINT);
 
   const send = (via) => {
     const f = new FormData(formRef.current);
     const name = String(f.get('name') || '').trim();
     const message = String(f.get('message') || '').trim();
-    const reason = String(f.get('reason') || REASONS[0].value);
-    const next = { name: !name, message: !message };
+    const other = String(f.get('reasonOther') || '').trim();
+    const about = reason === 'other' ? other : reason;
+    const next = { name: !name, message: !message, reasonOther: reason === 'other' && !other };
     setErrors(next);
-    if (next.name || next.message) {
-      formRef.current.querySelector(next.name ? '[name=name]' : '[name=message]')?.focus();
+    if (next.name || next.reasonOther || next.message) {
+      formRef.current.querySelector(next.name ? '[name=name]' : next.reasonOther ? '[name=reasonOther]' : '[name=message]')?.focus();
       return;
     }
-    const text = `Hi Aditya, I'm ${name}. I'm reaching out about ${reason}.\n\n${message}`;
+    const text = `Hi Aditya, I'm ${name}. I'm reaching out about ${about}.\n\n${message}`;
+    if (via === 'direct') return sendDirect({ name, reason: about, message, reply: String(f.get('reply') || '').trim() });
     if (via === 'whatsapp') window.open(waLink(text), '_blank', 'noopener');
-    else window.location.href = mailLink(`Portfolio: ${reason} — ${name}`, text);
+    else window.location.href = mailLink(`Portfolio: ${about} — ${name}`, text);
     toast(via === 'whatsapp' ? 'Opening WhatsApp with your message' : 'Opening your email app with your message');
+  };
+
+  const sendDirect = async (msg) => {
+    if (serverDown) return;
+    setSending(true);
+    try {
+      const res = await fetch(MESSAGE_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(msg) });
+      if (!res.ok) throw new Error(String(res.status));
+      formRef.current.reset(); setReason(REASONS[0].value);
+      toast('Message sent. I usually reply within a day');
+    } catch {
+      setServerDown(true);
+      toast("Couldn't reach the server. Try WhatsApp or email instead");
+    } finally { setSending(false); }
   };
 
   return (
@@ -58,18 +82,32 @@ export default function Contact({ contact }) {
           </label>
 
           <fieldset className="m-0 border-0 p-0">
-            <legend className="mb-2 p-0 text-[15px] font-semibold">What's it about?</legend>
+            <legend className="mb-2 p-0 text-[15px] font-semibold">What are you reaching out about?</legend>
             <div className="flex flex-wrap gap-2">
               {REASONS.map((r, i) => (
                 <label key={r.value} className="cursor-pointer">
-                  <input type="radio" name="reason" value={r.value} defaultChecked={i === 0} className="peer sr-only" />
+                  <input type="radio" name="reason" value={r.value} checked={reason === r.value} onChange={() => setReason(r.value)} className="peer sr-only" />
                   <span className="inline-flex min-h-10 items-center rounded-full border-[1.5px] border-ink/12 bg-white/85 px-3.5 text-[15px] transition peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-iris">
                     {r.label}
                   </span>
                 </label>
               ))}
             </div>
+            {reason === 'other' && (
+              <label className="mt-3 flex flex-col gap-1.5 text-[15px] font-semibold">
+                Tell me in a few words
+                <input name="reasonOther" autoFocus placeholder="e.g. a workshop at our college" className={input}
+                  aria-invalid={errors.reasonOther || undefined}
+                  onInput={() => errors.reasonOther && setErrors((e) => ({ ...e, reasonOther: false }))} />
+                {errors.reasonOther && <span className="text-sm font-semibold text-[#b3263e]">Say what it's about, or pick one of the options.</span>}
+              </label>
+            )}
           </fieldset>
+
+          <label className="flex flex-col gap-1.5 text-[15px] font-semibold">
+            How can I reply? <span className="-mt-1 text-[13.5px] font-normal text-ink-3">Optional: email or phone, only needed for "Send here".</span>
+            <input name="reply" autoComplete="email" placeholder="you@example.com" className={input} />
+          </label>
 
           <label className="flex flex-col gap-1.5 text-[15px] font-semibold">
             Message
@@ -80,10 +118,21 @@ export default function Contact({ contact }) {
           </label>
 
           <div className="flex flex-wrap gap-2.5">
+            <div className={`flex-[1_1_100%] ${serverDown ? 'opacity-55' : ''}`}>
+              <button type="submit" value="direct" disabled={serverDown || sending} aria-describedby={serverDown ? 'server-note' : undefined}
+                className={btn('primary', 'md', 'w-full disabled:cursor-not-allowed disabled:shadow-none disabled:hover:translate-y-0 disabled:hover:bg-iris')}>
+                <Send size={19} />{sending ? 'Sending…' : 'Send here'}
+              </button>
+              {serverDown && (
+                <p id="server-note" className="mt-1.5 flex items-center gap-1.5 text-[13.5px] font-medium text-ink-2">
+                  <CloudOff size={15} className="shrink-0" />Can't reach the server right now. WhatsApp and email below still work.
+                </p>
+              )}
+            </div>
             <button type="submit" value="whatsapp" className={btn('whatsapp', 'md', 'flex-[1_1_200px]')}><WhatsAppIcon size={20} />Send on WhatsApp</button>
             <button type="submit" value="email" className={btn('glass', 'md', 'flex-[1_1_200px]')}><Mail size={20} />Send by email</button>
           </div>
-          <p className="text-[13.5px] text-ink-3">Your message opens in WhatsApp or your email app, ready to send. Nothing is stored on this site.</p>
+          <p className="text-[13.5px] text-ink-3">WhatsApp and email open your own app with the message ready to send.</p>
         </form>
       </div>
     </section>

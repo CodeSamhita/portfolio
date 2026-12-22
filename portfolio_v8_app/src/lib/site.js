@@ -15,6 +15,8 @@ export let EMAIL = 'adisharma102000@gmail.com';
 export let PHONE = '+916363350665';
 export let PHONE_LABEL = '+91 63633 50665';
 export let WA_NUMBER = '916363350665';
+// Where "Send here" posts a message (e.g. a Formspree form link). Empty = that option shows as unavailable.
+export let MESSAGE_ENDPOINT = '';
 
 // Called with the data file's contact block before rendering, so every page uses the saved details.
 export function applyContact(c = {}) {
@@ -22,6 +24,7 @@ export function applyContact(c = {}) {
   if (c.phone) { PHONE_LABEL = c.phone; PHONE = '+' + c.phone.replace(/\D/g, ''); }
   const wa = (c.whatsappNumber || '').replace(/\D/g, '') || PHONE.replace(/\D/g, '');
   if (wa) WA_NUMBER = wa;
+  MESSAGE_ENDPOINT = c.messageEndpoint || '';
 }
 
 export const asset = (p) => (!p ? '' : /^(https?:|data:)/.test(p) ? p : encodeURI(SHARED_BASE + p));

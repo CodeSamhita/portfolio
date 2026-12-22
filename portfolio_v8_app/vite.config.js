@@ -27,6 +27,7 @@ const saveDetails = {
   apply: 'serve',
   configureServer(server) {
     server.middlewares.use('/__save-details', (req, res) => {
+      if (req.method === 'GET') return res.end('ready'); // the editor checks this to know Save can work
       if (req.method !== 'POST') { res.statusCode = 405; return res.end('POST only'); }
       let body = '';
       req.on('data', (c) => { body += c; if (body.length > 5e6) req.destroy(); });

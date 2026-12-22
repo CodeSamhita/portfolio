@@ -9,8 +9,8 @@ import { asset } from '../lib/site.js';
 export default function Journey({ data, onOpen }) {
   // Timeline: a real sequence, newest first — education (incl. current M.Tech) and work merged.
   const items = [
-    ...(data.education || []).map((e) => ({ kind: 'edu', when: e.span, title: e.title, where: e.place })),
-    ...(data.experience || []).map((x) => ({ kind: 'work', when: x.period, title: x.role, where: x.org, what: x.point })),
+    ...(data.education || []).map((e) => ({ kind: 'edu', when: e.span, title: e.title, where: e.place, more: e.details })),
+    ...(data.experience || []).map((x) => ({ kind: 'work', when: x.period, title: x.role, where: x.org, what: x.point, more: x.details, link: x.link })),
   ].sort((a, b) => sortKey(b.when) - sortKey(a.when));
 
   const certs = data.certImages || [];
@@ -64,6 +64,12 @@ export default function Journey({ data, onOpen }) {
               <h3 className="mt-1 text-lg font-medium">{it.title}</h3>
               <p className="mt-0.5 text-[15px] text-ink-2">{it.where}</p>
               {it.what && <p className="mt-2 text-[15px] text-ink-2">{it.what}</p>}
+              {it.more?.length > 0 && (
+                <ul className="m-0 mt-2 flex list-none flex-col gap-1 p-0">
+                  {it.more.map((m) => <li key={m} className="flex gap-2 text-[14.5px] text-ink-2"><span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-ink/30" />{m}</li>)}
+                </ul>
+              )}
+              {it.link && <a href={it.link} target="_blank" rel="noopener" className="mt-2 inline-block text-[14.5px] font-semibold text-iris">See more</a>}
             </li>
           ))}
         </ol>
