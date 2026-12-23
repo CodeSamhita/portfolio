@@ -8,7 +8,9 @@ export const V8_BASE = g.__V8_BASE__ || './';
 export const DATA_URL = SHARED_BASE + 'data/portfolio.json';
 export const PORTFOLIO_URL = V8_BASE + 'index.html';
 export const RESUME_URL = V8_BASE + 'resume.html';
-export const PROFILE_IMG = SHARED_BASE + 'assets/profile.jpg';
+// Light copies of the portrait (the original profile.jpg is 17 MB, never load it here).
+export const PROFILE_IMG = SHARED_BASE + 'assets/profile-480.webp';
+export const PROFILE_IMG_LARGE = SHARED_BASE + 'assets/profile-960.webp';
 
 // Defaults; portfolio.json → contact.email / contact.phone / contact.whatsappNumber override them (see applyContact).
 export let EMAIL = 'adisharma102000@gmail.com';

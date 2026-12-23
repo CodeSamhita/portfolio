@@ -26,8 +26,8 @@ Aditya: B.Tech CSE (First Class, awarded 28 Nov 2026), now doing an M.Tech in Da
   (portfolio.json → `answers: { v: 2, db }`). Save writes portfolio.json (backup kept); if the dev server can't be
   reached, Save fades with a "Can't reach the server" note and Download still works.
 - Pages: `index.html`→`src/App.jsx`, `resume.html`→`src/Resume.jsx`, `splash.html`→`src/Splash.jsx` (copied to repo root),
-  `details.html`→`src/Details.jsx` (dev only). `src/sections/*` · `src/components/*` (Navigation, Dialogs, ContactWays, ui, Tilt, Live)
-- `src/three/` — HeroObject (glass gem + wire shell, drag to spin), BackgroundField (3D blobs, PC only), use3D (off/lite/full).
+  `details.html`→`src/Details.jsx` (dev only). `src/sections/*` · `src/components/*` (Navigation, Dialogs, ContactWays, ui, Live)
+- `src/three/` — BackgroundField (3D blobs, PC only), use3D (off/lite/full).
 - Text for hero/about lives in portfolio.json `profile` (+ city, status, studyChip for hero chips); contact.email / phone /
   whatsappNumber / hidePhone / xUrl override the defaults in site.js via `applyContact()`. Projects may have `links.repo/demo`.
 - Features that need a server stay visible but faded with a "Can't reach the server" note: the contact form's
@@ -35,6 +35,16 @@ Aditya: B.Tech CSE (First Class, awarded 28 Nov 2026), now doing an M.Tech in Da
   editor's Save. WhatsApp/email work without any server.
 - Education/experience can carry `details[]` (shown on timeline + resume) and `resume: false`; projects can carry
   problem/outcome/extra (shown in the project viewer).
+- Projects section: projects ticked `featured` get the big stage (none ticked = first four), the rest are compact rows, newest
+  first. `senses` / `thinks` / `acts` draw the Notices → Works out → Acts signal path (hidden with fewer than two).
+  All four are in the editor's Projects section. First photo in `images` is the cover; landscape or 4:3 suits it best.
+- Loading order (poor networks): `firstPaint` in vite.config.js writes headline, intro, portrait and contact links into the
+  HTML (keep its classes in step with Hero.jsx/Splash.jsx; rebuild after changing the headline) -> landing page preloads
+  only code + `profile-480.webp`, opens the portfolio after 7 s at most, retries if unreachable -> `lib/network.js` rates the
+  connection (browser report + measured KB/s) -> `Pic.jsx` loads photos near the screen; 3D background and
+  `profile-960.webp` only on medium/fast. Never load `assets/profile.jpg` in v8 (17 MB).
+- Background: `NeuralNet.jsx` canvas over the colour blobs; `strength` (0.28, lines about 10% visible) sets boldness.
+  Hero 3D object removed on request (2026-12-22). `ScrollHint.jsx`: 9px hop at 2 s, then every 5 s until first scroll.
 - Phones: Android Chrome scales text with the system font size, so layouts must survive ~340px-equivalent widths: grids use
   `grid-cols-1` on phones, flex rows have `min-w-0`, html has `overflow-x: clip`, tab bar has no fixed heights.
 - `src/lib/site.js` paths, contact details, wa.me/mailto builders, friendly labels; `usePortfolioData.js` (bundled JSON
@@ -44,10 +54,13 @@ Aditya: B.Tech CSE (First Class, awarded 28 Nov 2026), now doing an M.Tech in Da
 ## Decisions
 - v8 design: light frosted glass over a drifting colour field; Unbounded + Instrument Sans; iris #5B4CFF / lagoon #1FB5A5 /
   peach / sky on mist #EEF3FC, navy ink. One orchestrated hero entrance; other motion only on user action.
+- Projects (2026-12-23): lead with the strongest builds (RoboDog, Humanoid, AquaNode, WALL-E), not the newest. The signal path is
+  the page's one signature motion, so card tilt, category filters and gradient number tiles were removed.
+- Contact form: working buttons (WhatsApp, email) first; faded "Send here" last; "How can I reply?" only shows when it works.
 - Navigation: glass top bar on PC; on phones a bottom tab bar with raised "Talk" button (thumb reach).
 - Connecting is the main job: "Let's talk" sheet everywhere (WhatsApp, email + copy, call, LinkedIn/GitHub/Instagram, resume);
   each project has "Ask about this project" (pre-filled WhatsApp/email); contact form sends via WhatsApp or email (no backend).
-- 3D levels: reduced motion or no WebGL → none; phones → hero object only, low-res; PC → + 3D background + drag. 3D code is a
+- 3D levels: reduced motion or no WebGL → none; phones → none; PC → 3D background. 3D code is a
   lazy chunk (~280 KB gzip) so text paints first. Canvases pause off-screen.
 - Live UI: hero entrance, scroll reveals, skills/tools ribbon, endless 3D certificate coverflow with autoplay, Moments slideshows
   and flip cards. All pause on hover/touch, off with reduced motion. Page never auto-scrolls itself.
@@ -56,6 +69,12 @@ Aditya: B.Tech CSE (First Class, awarded 28 Nov 2026), now doing an M.Tech in Da
 - v7.1 fixes (2026-12-21): overlays outside `<main>`, mailto contact form, image discovery limited to numbered folders.
 
 ## Known issues / TODO
+- `portfolio_v7_1/assets/profile.jpg` (17 MB, contains GPS location; other copies may too) is public; owner to decide on replacing it. v7/v7.1 and old resumes still load it.
+- **Location stamped on photos:** `projects/smart-tank/1.jpg`, `2.jpg` and `ai-traffic/2.jpg` have GPS coordinates printed on
+  the picture. v8 uses cropped `-clean.webp` copies, but the originals are still public in the repo (older versions may use them).
+- WALL-E has no senses/thinks/acts (not recorded anywhere) — Aditya to fill in via the editor. Line Follower Bot has no photo.
+- AquaNode, Smart Switch and several others only have 450-600px photos; sharper originals would help.
+- "Send here" on the contact form untested with a real form service.
 - **Facts to confirm with Aditya** (older versions disagree; current data kept as-is):
   phone in v6 resumes +91 82174 50041 vs +91 63633 50665 now · B.Tech CGPA 7.56 / 8.76 (v6) vs 7.70 now ·
   Diploma 68% (v6, = First Class in Karnataka?) vs "Second Class", years 2018–2022 vs Apr 2018–Mar 2023 ·
@@ -87,3 +106,10 @@ Aditya: B.Tech CSE (First Class, awarded 28 Nov 2026), now doing an M.Tech in Da
   tab bar, contact section overflow.
 - 2026-12-22 — Editor rebuilt as a CRUD manager (13 sections, ~30 education questions). Contact form: "What are you
   reaching out about?" with 6 options + Other, optional reply field, faded "Send here" until a form service is set.
+- 2026-12-22 — Fixed landing page stuck at 100% (17 MB portrait; any touch cancelled auto-open). Staged loading, light wave on
+  the bar, scroll hint, neural-network background, 3D object removed from the portrait.
+- 2026-12-23 — Design pass: featured project stage with signal path and sharper covers from v6 originals, compact "More builds",
+  simpler About numbers + quote, skill answers open under the tapped group on phones and used skills stand out, clearer
+  Recognition, contact form reordered. Phone page 16.8 → 13.3 screens. Editor save round trip checked.
+- 2026-12-23 — Build picker made bolder on request: solid white tiles, full-colour photos, selected tile filled iris, equal heights;
+  2×2 on phones.

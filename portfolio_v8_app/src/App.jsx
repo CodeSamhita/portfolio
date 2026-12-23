@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Background, TabBar, TopBar } from './components/Navigation.jsx';
 import { ConnectSheet, Viewer } from './components/Dialogs.jsx';
 import { ToastProvider } from './components/ui.jsx';
 import { Reveal, Ribbon } from './components/Live.jsx';
+import ScrollHint from './components/ScrollHint.jsx';
 import Hero from './sections/Hero.jsx';
 import Projects from './sections/Projects.jsx';
 import About from './sections/About.jsx';
@@ -19,6 +20,7 @@ export default function App() {
   const active = useActiveSection(SECTIONS);
   const [connectOpen, setConnectOpen] = useState(false);
   const [viewing, setViewing] = useState(null);
+  const mainRef = useRef(null);
   const openConnect = () => setConnectOpen(true);
 
   return (
@@ -27,7 +29,8 @@ export default function App() {
       <Background />
       <TopBar active={active} onConnect={openConnect} />
 
-      <main className="mx-auto w-[min(1180px,100%-2*clamp(18px,4.5vw,56px))]">
+      <ScrollHint target={mainRef} paused={connectOpen || !!viewing} />
+      <main ref={mainRef} className="mx-auto w-[min(1180px,100%-2*clamp(18px,4.5vw,56px))]">
         <Hero onConnect={openConnect} profile={data.profile} />
         <Ribbon tools={data.tools} skills={data.skills} />
         <Reveal><Projects projects={data.projects || []} onOpen={setViewing} /></Reveal>

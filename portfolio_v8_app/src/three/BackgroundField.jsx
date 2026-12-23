@@ -13,9 +13,11 @@ const BLOBS = [
   { color: '#d6cfff', pos: [-3.4, -2.8, -3.5], r: 1.7, speed: 1.2 },
 ];
 
-function Field() {
+function Field({ onFrame }) {
   const group = useRef();
+  const frames = useRef(0);
   useFrame((state) => {
+    if (++frames.current === 3) onFrame(); // really drawing now
     const t = state.clock.elapsedTime;
     const scroll = window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const g = group.current;
@@ -41,7 +43,7 @@ function Field() {
   );
 }
 
-export default function BackgroundField() {
+export default function BackgroundField({ onFrame }) {
   return (
     <Canvas
       dpr={0.5}
@@ -52,7 +54,7 @@ export default function BackgroundField() {
     >
       <ambientLight intensity={1.6} />
       <directionalLight position={[2, 4, 6]} intensity={0.8} />
-      <Field />
+      <Field onFrame={onFrame} />
     </Canvas>
   );
 }

@@ -104,10 +104,12 @@ export default function Contact({ contact }) {
             )}
           </fieldset>
 
+          {!serverDown && (
           <label className="flex flex-col gap-1.5 text-[15px] font-semibold">
             How can I reply? <span className="-mt-1 text-[13.5px] font-normal text-ink-3">Optional: email or phone, only needed for "Send here".</span>
             <input name="reply" autoComplete="email" placeholder="you@example.com" className={input} />
           </label>
+          )}
 
           <label className="flex flex-col gap-1.5 text-[15px] font-semibold">
             Message
@@ -118,19 +120,19 @@ export default function Contact({ contact }) {
           </label>
 
           <div className="flex flex-wrap gap-2.5">
+            <button type="submit" value="whatsapp" className={btn('whatsapp', 'md', 'flex-[1_1_200px]')}><WhatsAppIcon size={20} />Send on WhatsApp</button>
+            <button type="submit" value="email" className={btn('glass', 'md', 'flex-[1_1_200px]')}><Mail size={20} />Send by email</button>
             <div className={`flex-[1_1_100%] ${serverDown ? 'opacity-55' : ''}`}>
               <button type="submit" value="direct" disabled={serverDown || sending} aria-describedby={serverDown ? 'server-note' : undefined}
-                className={btn('primary', 'md', 'w-full disabled:cursor-not-allowed disabled:shadow-none disabled:hover:translate-y-0 disabled:hover:bg-iris')}>
+                className={btn(serverDown ? 'ghost' : 'primary', 'md', 'w-full disabled:pointer-events-none')}>
                 <Send size={19} />{sending ? 'Sending…' : 'Send here'}
               </button>
               {serverDown && (
                 <p id="server-note" className="mt-1.5 flex items-center gap-1.5 text-[13.5px] font-medium text-ink-2">
-                  <CloudOff size={15} className="shrink-0" />Can't reach the server right now. WhatsApp and email below still work.
+                  <CloudOff size={15} className="shrink-0" />Can't reach the server right now. Use WhatsApp or email above.
                 </p>
               )}
             </div>
-            <button type="submit" value="whatsapp" className={btn('whatsapp', 'md', 'flex-[1_1_200px]')}><WhatsAppIcon size={20} />Send on WhatsApp</button>
-            <button type="submit" value="email" className={btn('glass', 'md', 'flex-[1_1_200px]')}><Mail size={20} />Send by email</button>
           </div>
           <p className="text-[13.5px] text-ink-3">WhatsApp and email open your own app with the message ready to send.</p>
         </form>

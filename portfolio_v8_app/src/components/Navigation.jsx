@@ -1,9 +1,11 @@
-import { Suspense, lazy, useEffect, useRef } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { use3DLevel } from '../three/use3D.js';
 
 const BackgroundField = lazy(() => import('../three/BackgroundField.jsx'));
 import { Home, Images, LayoutGrid, MessageCircle, User } from 'lucide-react';
 import { motion, useScroll, useSpring } from 'motion/react';
+import NeuralNet from './NeuralNet.jsx';
+import { useExtras } from '../lib/network.js';
 import { RESUME_URL } from '../lib/site.js';
 import { btn } from './ui.jsx';
 
@@ -103,13 +105,18 @@ function CssBlobs() {
 // PC: a live 3D colour field. Phones / reduced motion / no WebGL: the CSS blobs.
 export function Background() {
   const level = use3DLevel();
+  const use3D = useExtras() && level === 'full';
+  const [live, setLive] = useState(false);
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[radial-gradient(120%_80%_at_10%_0%,#f7f9ff_0%,var(--color-mist)_55%,#e6edfb_100%)]">
-      {level === 'full' ? (
-        <Suspense fallback={<CssBlobs />}><BackgroundField /></Suspense>
-      ) : (
-        <CssBlobs />
+      {/* the CSS colours stay until the 3D ones are really on screen, then the two cross-fade */}
+      <div className={`absolute inset-0 transition-opacity duration-[1500ms] ${live && use3D ? 'opacity-0' : ''}`}><CssBlobs /></div>
+      {use3D && (
+        <div className={`absolute inset-0 transition-opacity duration-[1500ms] ${live ? '' : 'opacity-0'}`}>
+          <Suspense fallback={null}><BackgroundField onFrame={() => setLive(true)} /></Suspense>
+        </div>
       )}
+      <NeuralNet />
     </div>
   );
 }

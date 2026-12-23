@@ -170,9 +170,9 @@
       "date": "2025-09",
       "shot": "security quadruped",
       "images": [
-        "assets/projects/robodog/1.jpg",
-        "assets/projects/robodog/2.jpg",
-        "assets/projects/robodog/3.png"
+        "assets/projects/robodog/cover.webp",
+        "assets/projects/robodog/3.png",
+        "assets/projects/robodog/1.jpg"
       ],
       "desc": "A security quadruped that detects and follows a recognised face in real time using on-board computer vision.",
       "highlight": "Basis of the IEEE NQComp-2026 research paper (MIT Bengaluru).",
@@ -184,7 +184,11 @@
         "OpenCV",
         "Face Recognition",
         "Embedded"
-      ]
+      ],
+      "featured": true,
+      "senses": "A face, through its camera",
+      "thinks": "Whether it knows that person",
+      "acts": "Follows them on four legs"
     },
     {
       "title": "Interactive Humanoid",
@@ -192,11 +196,12 @@
       "date": "2025-12",
       "shot": "humanoid bust",
       "images": [
+        "assets/projects/humanoid/cover.webp",
+        "assets/projects/humanoid/4.jpg",
+        "assets/projects/humanoid/5.jpg",
         "assets/projects/humanoid/1.jpg",
         "assets/projects/humanoid/2.jpg",
-        "assets/projects/humanoid/3.jpg",
-        "assets/projects/humanoid/4.jpg",
-        "assets/projects/humanoid/5.jpg"
+        "assets/projects/humanoid/3.jpg"
       ],
       "desc": "An interactive humanoid that listens, understands and replies with real-time, lip-synced speech.",
       "highlight": "Real-time speech recognition with lip-synced response.",
@@ -208,7 +213,11 @@
         "Whisper",
         "OpenCV",
         "TTS"
-      ]
+      ],
+      "featured": true,
+      "senses": "Someone speaking to it",
+      "thinks": "What they said, and what to answer",
+      "acts": "Replies out loud, lips in sync"
     },
     {
       "title": "Smart Switch — LEO",
@@ -236,10 +245,10 @@
       "date": "2026-05",
       "shot": "water-level sensor",
       "images": [
-        "assets/projects/smart-tank/1.jpg",
-        "assets/projects/smart-tank/2.jpg",
+        "assets/projects/smart-tank/2-clean.webp",
         "assets/projects/smart-tank/3.jpg",
-        "assets/projects/smart-tank/4.jpg"
+        "assets/projects/smart-tank/4.jpg",
+        "assets/projects/smart-tank/1-clean.webp"
       ],
       "desc": "A Wi-Fi water-tank monitor — ultrasonic level sensing, a live dashboard, colour LED status and push alerts, with on-device logging.",
       "highlight": "Live dashboard updated in real time over Server-Sent Events.",
@@ -251,7 +260,11 @@
         "Ultrasonic",
         "SSE",
         "React"
-      ]
+      ],
+      "featured": true,
+      "senses": "The water level, using ultrasound",
+      "thinks": "How full the tank is, and keeps a log",
+      "acts": "Changes its light and sends an alert"
     },
     {
       "title": "AI-Driven Smart Traffic Management",
@@ -260,7 +273,7 @@
       "shot": "traffic vision feed",
       "images": [
         "assets/projects/ai-traffic/1.png",
-        "assets/projects/ai-traffic/2.jpg",
+        "assets/projects/ai-traffic/2-clean.webp",
         "assets/projects/ai-traffic/3.png",
         "assets/projects/ai-traffic/4.png"
       ],
@@ -281,6 +294,7 @@
       "date": "2024-12",
       "shot": "animatronic build",
       "images": [
+        "assets/projects/walle/cover.webp",
         "assets/projects/walle/1.jpg",
         "assets/projects/walle/2.jpg",
         "assets/projects/walle/3.jpg",
@@ -296,7 +310,8 @@
         "Arduino",
         "Servos",
         "3D Printing"
-      ]
+      ],
+      "featured": true
     },
     {
       "title": "Path Finder Bot",

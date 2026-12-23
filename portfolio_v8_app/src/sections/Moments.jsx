@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { Images, RotateCcw } from 'lucide-react';
+import Pic from '../components/Pic.jsx';
 import { SectionHead } from '../components/ui.jsx';
 import { asset } from '../lib/site.js';
 
@@ -55,8 +56,8 @@ function FlipCard({ g, delay, className, onOpen }) {
           aria-label={`${g.title}, ${count}. Flip to read more`}
           className={`${face} group cursor-pointer bg-[#dfe6ff] p-0 text-left shadow-[0_18px_50px_-22px_rgba(36,44,110,.35)]`}>
           {imgs.map((src, k) => (Math.abs(k - shot) <= 1 || k === 0) && (
-            <img key={src} src={src} alt="" loading="lazy"
-              className={`absolute inset-0 size-full object-cover transition-[opacity,transform] duration-[1200ms] ease-fluid group-hover:scale-105 ${k === shot ? 'scale-100 opacity-100' : 'scale-[1.06] opacity-0'}`} />
+            <Pic key={src} src={src}
+              className={`transition-[opacity,transform] duration-[1200ms] ease-fluid group-hover:scale-105 ${k === shot ? 'scale-100 opacity-100' : 'scale-[1.06] opacity-0'}`} />
           ))}
           {imgs.length > 1 && (
             <span aria-hidden="true" className="absolute right-2.5 top-2.5 flex gap-1">

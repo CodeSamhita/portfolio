@@ -3,6 +3,7 @@ import { useReducedMotion } from 'motion/react';
 import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import Pic from '../components/Pic.jsx';
 import { SectionHead } from '../components/ui.jsx';
 import { asset } from '../lib/site.js';
 
@@ -76,13 +77,17 @@ export default function Journey({ data, onOpen }) {
 
         <div className="glass rounded-panel p-[clamp(22px,3.4vw,44px)]">
           <h3 className="mb-4 text-[clamp(19px,1.6vw,23px)] font-medium">Recognition</h3>
-          <ul className="m-0 flex list-none flex-col gap-3 p-0">
-            {(data.highlights || []).map((h) => (
-              <li key={h} className="flex gap-3 text-[15px] text-ink-2">
-                <span aria-hidden="true" className="mt-0.5 size-[22px] shrink-0 rounded-lg bg-[linear-gradient(140deg,#ffd36e,var(--color-peach))] shadow-[inset_0_0_0_5px_rgba(255,255,255,.55)]" />
-                {h}
-              </li>
-            ))}
+          <ul className="m-0 flex list-none flex-col gap-4 p-0">
+            {(data.highlights || []).map((h) => {
+              const [what, ...rest] = h.split(' — ');
+              const more = rest.join(' — ');
+              return (
+                <li key={h} className="text-[15px] leading-normal text-ink-2">
+                  <b className="block font-semibold text-ink">{what}</b>
+                  {more && more[0].toUpperCase() + more.slice(1)}
+                </li>
+              );
+            })}
           </ul>
         </div>
       </div>
@@ -104,8 +109,8 @@ export default function Journey({ data, onOpen }) {
                 onClick={() => (rail && rail.selectedScrollSnap() !== i ? rail.scrollTo(i) : onOpen({ ...certItems[i], start: i }))}
                 aria-label={`${c.name}, ${c.issuer}. Open certificate`}
                 className="glass block w-full cursor-pointer rounded-card p-2 text-left will-change-transform">
-                <div className="aspect-[1.42] overflow-hidden rounded-img bg-white">
-                  <img src={asset(c.image)} alt="" loading="lazy" className="size-full object-cover object-top" />
+                <div className="relative aspect-[1.42] overflow-hidden rounded-img bg-[#e6ecff]">
+                  <Pic src={asset(c.image)} imgClass="object-top" />
                 </div>
                 <p className="px-2 pb-1 pt-3 text-[15px] font-semibold leading-snug">{c.name}</p>
                 <span className="block px-2 pb-1.5 text-sm text-ink-3">{c.issuer}</span>

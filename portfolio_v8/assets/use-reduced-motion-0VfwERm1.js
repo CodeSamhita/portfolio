@@ -1,1 +1,0 @@
-import{G as e,K as t,W as n,in as r,tn as i}from"./usePortfolioData-61566NjV.js";var a=r(i(),1);function o(){!e.current&&n();let[r]=a.useState(t.current);return r}export{o as t};
